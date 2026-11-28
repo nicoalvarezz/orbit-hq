@@ -111,10 +111,11 @@ class DashboardService {
         val dailyNotesByDate = included.asSequence()
             .filter { it.path.startsWith("${config.dailyFolder}/") && isoDatePattern.matches(it.basename) }
             .associateBy(Note::basename)
-        val weeklyActivity = previousDates(today, 7).reversed().map { date ->
+        val weeklyActivity = calendarDatesEnding(today, 7).map { date ->
             val content = dailyNotesByDate[date]?.content.orEmpty()
             ActivityDay(date, extractActivityLines(content).size)
         }
+        val historicalAnalytics = HistoricalAnalyticsService().calculate(included, config.dailyFolder, today)
 
         return DashboardState(
             noteCount = included.size,
@@ -132,6 +133,7 @@ class DashboardService {
             projects = projects,
             activity = activity,
             weeklyActivity = weeklyActivity,
+            historicalAnalytics = historicalAnalytics,
             configErrors = configErrors,
             generatedAt = now,
         )
@@ -151,34 +153,4 @@ private fun isActivityLine(line: String): Boolean {
         value[4] == ':' &&
         value[5].isDigit() && value[6].isDigit() &&
         value[7].isWhitespace()
-}
-
-private data class CivilDate(val year: Int, val month: Int, val day: Int) {
-    fun previous(): CivilDate {
-        if (day > 1) return copy(day = day - 1)
-        val previousMonth = if (month == 1) 12 else month - 1
-        val previousYear = if (month == 1) year - 1 else year
-        return CivilDate(previousYear, previousMonth, daysInMonth(previousYear, previousMonth))
-    }
-
-    override fun toString(): String =
-        "${year.toString().padStart(4, '0')}-${month.toString().padStart(2, '0')}-${day.toString().padStart(2, '0')}"
-}
-
-private fun daysInMonth(year: Int, month: Int): Int = when (month) {
-    2 -> if (year % 400 == 0 || (year % 4 == 0 && year % 100 != 0)) 29 else 28
-    4, 6, 9, 11 -> 30
-    else -> 31
-}
-
-private fun previousDates(today: String, count: Int): List<String> {
-    val parts = today.split("-").mapNotNull(String::toIntOrNull)
-    if (parts.size != 3) return listOf(today)
-    var date = CivilDate(parts[0], parts[1], parts[2])
-    return buildList {
-        repeat(count) {
-            add(date.toString())
-            date = date.previous()
-        }
-    }
 }

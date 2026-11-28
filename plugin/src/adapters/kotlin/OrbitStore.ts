@@ -12,6 +12,10 @@ const EMPTY_STATE: DashboardState = {
   projects: [],
   activity: [],
   weeklyActivity: [],
+  historicalAnalytics: {
+    series: [],
+    netWorth: { points: [], summary: { observationCount: 0, totalPointCount: 0 } }
+  },
   configErrors: [],
   generatedAt: 0
 };

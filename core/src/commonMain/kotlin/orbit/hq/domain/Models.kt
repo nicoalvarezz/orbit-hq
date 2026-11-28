@@ -57,6 +57,72 @@ data class ActivityDay(
 )
 
 @Serializable
+enum class HistoricalMetricKind {
+    SNAPSHOT,
+    DAILY_TOTAL,
+    MEASUREMENT,
+}
+
+@Serializable
+data class HistoricalPoint(
+    val date: String,
+    val value: Double? = null,
+    val path: String? = null,
+)
+
+@Serializable
+data class HistoricalSummary(
+    val observationCount: Int = 0,
+    val totalPointCount: Int = 0,
+    val latestValue: Double? = null,
+    val latestDate: String? = null,
+    val previousValue: Double? = null,
+    val absoluteChange: Double? = null,
+    val percentageChange: Double? = null,
+    val average: Double? = null,
+    val total: Double? = null,
+    val minimum: Double? = null,
+    val maximum: Double? = null,
+    val sevenDayAverage: Double? = null,
+)
+
+@Serializable
+data class HistoricalSeries(
+    val id: String,
+    val label: String,
+    val unit: String,
+    val group: String,
+    val kind: HistoricalMetricKind,
+    val points: List<HistoricalPoint>,
+    val summary: HistoricalSummary,
+)
+
+@Serializable
+data class NetWorthPoint(
+    val date: String,
+    val bankBalanceEur: Double? = null,
+    val investmentsEur: Double? = null,
+    val pensionsEur: Double? = null,
+    val netWorthEur: Double? = null,
+    val complete: Boolean = false,
+    val path: String? = null,
+)
+
+@Serializable
+data class NetWorthSeries(
+    val points: List<NetWorthPoint> = emptyList(),
+    val summary: HistoricalSummary = HistoricalSummary(),
+)
+
+@Serializable
+data class HistoricalAnalyticsState(
+    val windowStart: String? = null,
+    val windowEnd: String? = null,
+    val series: List<HistoricalSeries> = emptyList(),
+    val netWorth: NetWorthSeries = NetWorthSeries(),
+)
+
+@Serializable
 data class Metric(
     val id: String,
     val label: String,
@@ -78,6 +144,7 @@ data class DashboardState(
     val projects: List<Project> = emptyList(),
     val activity: List<ActivityItem> = emptyList(),
     val weeklyActivity: List<ActivityDay> = emptyList(),
+    val historicalAnalytics: HistoricalAnalyticsState = HistoricalAnalyticsState(),
     val configErrors: List<ConfigError> = emptyList(),
     val generatedAt: Double = 0.0,
 )

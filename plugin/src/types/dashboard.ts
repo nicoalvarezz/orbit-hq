@@ -46,6 +46,56 @@ export interface DashboardState {
   projects: ProjectItem[];
   activity: ActivityItem[];
   weeklyActivity: Array<{ date: string; count: number }>;
+  historicalAnalytics: HistoricalAnalyticsState;
   configErrors: Array<{ field: string; message: string }>;
   generatedAt: number;
+}
+
+export interface HistoricalSummary {
+  observationCount: number;
+  totalPointCount: number;
+  latestValue?: number | null;
+  latestDate?: string | null;
+  previousValue?: number | null;
+  absoluteChange?: number | null;
+  percentageChange?: number | null;
+  average?: number | null;
+  total?: number | null;
+  minimum?: number | null;
+  maximum?: number | null;
+  sevenDayAverage?: number | null;
+}
+
+export interface HistoricalPoint {
+  date: string;
+  value?: number | null;
+  path?: string | null;
+}
+
+export interface HistoricalSeries {
+  id: string;
+  label: string;
+  unit: string;
+  group: string;
+  kind: "SNAPSHOT" | "DAILY_TOTAL" | "MEASUREMENT";
+  points: HistoricalPoint[];
+  summary: HistoricalSummary;
+}
+
+export interface HistoricalAnalyticsState {
+  windowStart?: string | null;
+  windowEnd?: string | null;
+  series: HistoricalSeries[];
+  netWorth: {
+    points: Array<{
+      date: string;
+      bankBalanceEur?: number | null;
+      investmentsEur?: number | null;
+      pensionsEur?: number | null;
+      netWorthEur?: number | null;
+      complete: boolean;
+      path?: string | null;
+    }>;
+    summary: HistoricalSummary;
+  };
 }

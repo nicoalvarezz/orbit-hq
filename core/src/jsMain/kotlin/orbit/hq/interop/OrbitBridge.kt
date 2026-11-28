@@ -62,11 +62,11 @@ class OrbitDashboard(config: ConfigInput, today: String) {
     }
 
     fun upsertNote(value: NoteInput) {
-        notes.value = notes.value + (value.path to value.toDomain(json))
+        notes.value += (value.path to value.toDomain(json))
     }
 
     fun removeNote(path: String) {
-        notes.value = notes.value - path
+        notes.value -= path
     }
 
     fun updateConfig(value: ConfigInput) {

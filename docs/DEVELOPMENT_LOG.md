@@ -17,3 +17,12 @@
 - Added a seven-calendar-day activity chart that counts only explicit `## Activity` log entries; no file timestamp is treated as work.
 - Added Kotlin tests for activity parsing and date boundaries.
 - Updated bundle size: about 417 KB uncompressed / 130 KB gzip for `main.js`, plus 11.9 KB CSS.
+
+## 2026-11-29 — historical calculation engine
+
+- Added Kotlin models for historical points, summaries, metric series, and complete net-worth snapshots.
+- Added a bounded 365-day calendar index so missing notes and missing values remain explicit chart gaps.
+- Added tolerant parsing for numeric YAML and legacy currency, unit, percentage, thousands-separator, and sleep-duration formats.
+- Added absolute and percentage changes, totals for daily-total metrics, averages, extrema, and seven-day averages.
+- Added aliases for the retired `pages_read_last_night`, `imc`, and `wight` properties.
+- Added Kotlin tests covering parsing, gaps, legacy aliases, zero denominators, summaries, month boundaries, and complete versus incomplete net-worth snapshots.
