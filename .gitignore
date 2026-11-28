@@ -1,0 +1,23 @@
+# JavaScript
+node_modules/
+npm-debug.log*
+
+# Gradle and Kotlin
+.gradle/
+.kotlin/
+kotlin-js-store/
+build/
+core/build/
+
+# Generated plugin artifacts
+dist/
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
