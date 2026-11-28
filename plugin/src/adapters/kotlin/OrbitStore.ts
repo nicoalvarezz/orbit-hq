@@ -14,7 +14,7 @@ const EMPTY_STATE: DashboardState = {
   weeklyActivity: [],
   historicalAnalytics: {
     series: [],
-    netWorth: { points: [], summary: { observationCount: 0, totalPointCount: 0 } }
+    netWorth: { points: [], summary: { observationCount: 0, totalPointCount: 0 }, windows: [] }
   },
   configErrors: [],
   generatedAt: 0

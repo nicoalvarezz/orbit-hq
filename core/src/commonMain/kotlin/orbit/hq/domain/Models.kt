@@ -87,6 +87,12 @@ data class HistoricalSummary(
 )
 
 @Serializable
+data class HistoricalWindowSummary(
+    val days: Int,
+    val summary: HistoricalSummary,
+)
+
+@Serializable
 data class HistoricalSeries(
     val id: String,
     val label: String,
@@ -95,6 +101,7 @@ data class HistoricalSeries(
     val kind: HistoricalMetricKind,
     val points: List<HistoricalPoint>,
     val summary: HistoricalSummary,
+    val windows: List<HistoricalWindowSummary> = emptyList(),
 )
 
 @Serializable
@@ -112,6 +119,7 @@ data class NetWorthPoint(
 data class NetWorthSeries(
     val points: List<NetWorthPoint> = emptyList(),
     val summary: HistoricalSummary = HistoricalSummary(),
+    val windows: List<HistoricalWindowSummary> = emptyList(),
 )
 
 @Serializable

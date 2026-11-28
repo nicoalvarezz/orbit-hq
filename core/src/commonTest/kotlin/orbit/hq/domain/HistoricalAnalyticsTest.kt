@@ -62,6 +62,22 @@ class HistoricalAnalyticsTest {
     }
 
     @Test
+    fun calculatesStandardRangeSummariesInKotlin() {
+        val notes = (1..10).map { day ->
+            daily("2026-11-${day.toString().padStart(2, '0')}", mapOf("steps_walked" to (day * 100).toString()))
+        }
+        val result = HistoricalAnalyticsService().calculate(notes, "Daily", "2026-11-10", rangeDays = 30)
+        val steps = result.series.single { it.id == "steps_walked" }
+        val sevenDays = steps.windows.single { it.days == 7 }.summary
+        val thirtyDays = steps.windows.single { it.days == 30 }.summary
+
+        assertEquals(7, sevenDays.observationCount)
+        assertEquals(4_900.0, sevenDays.total)
+        assertEquals(10, thirtyDays.observationCount)
+        assertEquals(5_500.0, thirtyDays.total)
+    }
+
+    @Test
     fun readsLegacyAliasesWithoutChangingTheirMeaning() {
         val result = HistoricalAnalyticsService().calculate(
             listOf(daily("2026-11-29", mapOf("pages_read_last_night" to "12", "imc" to "24.1", "wight" to "72.5"))),

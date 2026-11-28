@@ -48,6 +48,8 @@ Each summary contains:
 - a seven-calendar-day average over valid observations;
 - a total only for daily-total metrics such as steps and pages.
 
+The domain emits the same summary shape for 7, 30, 90, and 365-day windows. The frontend selects these precomputed summaries and does not duplicate aggregation rules.
+
 Percentage change is absent when no previous observation exists or the previous value is zero. Calculations retain full precision; display formatting and rounding belong to the UI.
 
 The parser accepts numeric YAML values and legacy formatted strings such as currency symbols, thousands separators, percentages, kilograms, `7h 30m`, and `7:30`. Invalid and non-finite values are gaps. Legacy aliases `pages_read_last_night`, `imc`, and `wight` remain readable but are not written.

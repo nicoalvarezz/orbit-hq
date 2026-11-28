@@ -2,6 +2,7 @@
   import type { Readable } from "svelte/store";
   import type { DashboardState } from "../../plugin/src/types/dashboard";
   import { obsidianIcon } from "./actions/icon";
+  import AnalyticsPage from "./pages/AnalyticsPage.svelte";
 
   let { dashboardStore, openPath, openSearch, openSettings }: {
     dashboardStore: Readable<DashboardState>;
@@ -12,7 +13,7 @@
 
   const data = $derived($dashboardStore);
   const maxActivity = $derived(Math.max(1, ...data.weeklyActivity.map((day) => day.count)));
-  let section = $state<"overview" | "projects" | "activity">("overview");
+  let section = $state<"overview" | "projects" | "analytics" | "activity">("overview");
   const dateLabel = new Intl.DateTimeFormat(undefined, {
     weekday: "long", day: "numeric", month: "long", year: "numeric"
   }).format(new Date());
@@ -50,6 +51,9 @@
       <button class:active={section === "projects"} onclick={() => section = "projects"}>
         <span class="orbit-icon" use:obsidianIcon={"folder-kanban"}></span><span>Projects</span>
       </button>
+      <button class:active={section === "analytics"} onclick={() => section = "analytics"}>
+        <span class="orbit-icon" use:obsidianIcon={"chart-no-axes-combined"}></span><span>Analytics</span>
+      </button>
     </nav>
     <div class="orbit-nav-system">
       <p>System</p>
@@ -65,7 +69,7 @@
   <main class="orbit-main">
     <header class="orbit-page-header">
       <div>
-        <h1>{section === "overview" ? "Command centre" : section === "projects" ? "Projects" : "Recent activity"}</h1>
+        <h1>{section === "overview" ? "Command centre" : section === "projects" ? "Projects" : section === "analytics" ? "Historical analytics" : "Recent activity"}</h1>
         <p>{dateLabel}</p>
       </div>
       <button class="orbit-search" onclick={openSearch}>
@@ -170,6 +174,8 @@
           {/each}
         </div>
       </section>
+    {:else if section === "analytics"}
+      <AnalyticsPage analytics={data.historicalAnalytics} {openPath} />
     {:else if section === "projects"}
       <section class="orbit-panel orbit-page-panel">
         <div class="orbit-panel-head"><div><p class="orbit-label">Source: configured project notes</p><h2>{data.projects.length} projects</h2></div></div>
@@ -199,6 +205,7 @@
   <nav class="orbit-mobile-nav" aria-label="Orbit HQ mobile navigation">
     <button class:active={section === "overview"} onclick={() => section = "overview"}><span class="orbit-icon" use:obsidianIcon={"layout-dashboard"}></span>Overview</button>
     <button class:active={section === "projects"} onclick={() => section = "projects"}><span class="orbit-icon" use:obsidianIcon={"folder-kanban"}></span>Projects</button>
+    <button class:active={section === "analytics"} onclick={() => section = "analytics"}><span class="orbit-icon" use:obsidianIcon={"chart-no-axes-combined"}></span>Analytics</button>
     <button class:active={section === "activity"} onclick={() => section = "activity"}><span class="orbit-icon" use:obsidianIcon={"activity"}></span>Activity</button>
   </nav>
 </div>

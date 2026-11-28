@@ -1,5 +1,13 @@
 # Installation
 
+## BRAT
+
+Install BRAT from Obsidian's Community Plugins directory, then add `nicoalvarezz/orbit-hq` and select the latest release. Enable Orbit HQ after BRAT installs it. Repeat on each device, or use Obsidian Sync's installed-community-plugins option.
+
+BRAT installs only the release's `main.js`, `manifest.json`, and `styles.css`. Updating through BRAT preserves the vault data that Orbit HQ reads.
+
+## Local development
+
 Requirements: JDK 21+, Node/npm, and the included Gradle wrapper.
 
 ```bash

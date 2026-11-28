@@ -25,7 +25,7 @@
 - [x] Responsive scoped styling and empty/error states
 - [ ] Frontend component test harness
 - [ ] Safe capture/write actions
-- [ ] Historical tracked-number charts
+- [x] Historical analytics page with health, activity, finance, range controls, summaries, and native SVG charts
 - [x] Kotlin historical parsing, summaries, changes, gap handling, and complete-snapshot net-worth calculations
 
 ## Next milestone

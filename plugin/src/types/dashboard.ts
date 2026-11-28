@@ -80,6 +80,7 @@ export interface HistoricalSeries {
   kind: "SNAPSHOT" | "DAILY_TOTAL" | "MEASUREMENT";
   points: HistoricalPoint[];
   summary: HistoricalSummary;
+  windows: Array<{ days: number; summary: HistoricalSummary }>;
 }
 
 export interface HistoricalAnalyticsState {
@@ -97,5 +98,6 @@ export interface HistoricalAnalyticsState {
       path?: string | null;
     }>;
     summary: HistoricalSummary;
+    windows: Array<{ days: number; summary: HistoricalSummary }>;
   };
 }

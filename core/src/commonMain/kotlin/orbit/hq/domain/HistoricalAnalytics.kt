@@ -35,6 +35,7 @@ private val historicalMetricDefinitions = listOf(
 private val investmentValueProperties = listOf("vusa_value_eur", "vwce_value_eur", "btc_value_eur", "sol_value_eur")
 private val pensionValueProperties = listOf("bank_of_ireland_pension_eur", "zurich_pension_eur")
 private val missingValues = setOf("", "unknown", "null", "nil", "n/a", "na", "-", "—")
+private val standardWindows = listOf(7, 30, 90, 365)
 
 class HistoricalAnalyticsService {
     fun calculate(
@@ -69,6 +70,7 @@ class HistoricalAnalyticsService {
                 kind = definition.kind,
                 points = points,
                 summary = summarise(points, definition.kind == HistoricalMetricKind.DAILY_TOTAL),
+                windows = windowSummaries(points, definition.kind == HistoricalMetricKind.DAILY_TOTAL),
             )
         }
 
@@ -96,12 +98,17 @@ class HistoricalAnalyticsService {
             netWorthPoints.map { HistoricalPoint(it.date, it.netWorthEur, it.path) },
             includeTotal = false,
         )
+        val netWorthHistoricalPoints = netWorthPoints.map { HistoricalPoint(it.date, it.netWorthEur, it.path) }
 
         return HistoricalAnalyticsState(
             windowStart = dates.firstOrNull(),
             windowEnd = dates.lastOrNull(),
             series = series,
-            netWorth = NetWorthSeries(netWorthPoints, netWorthSummary),
+            netWorth = NetWorthSeries(
+                points = netWorthPoints,
+                summary = netWorthSummary,
+                windows = windowSummaries(netWorthHistoricalPoints, includeTotal = false),
+            ),
         )
     }
 }
@@ -208,6 +215,14 @@ private fun summarise(points: List<HistoricalPoint>, includeTotal: Boolean): His
         sevenDayAverage = sevenDayValues.averageOrNull(),
     )
 }
+
+private fun windowSummaries(points: List<HistoricalPoint>, includeTotal: Boolean): List<HistoricalWindowSummary> =
+    standardWindows.map { days ->
+        HistoricalWindowSummary(
+            days = days,
+            summary = summarise(points.takeLast(days), includeTotal),
+        )
+    }
 
 private fun List<Double>.averageOrNull(): Double? = if (isEmpty()) null else average()
 

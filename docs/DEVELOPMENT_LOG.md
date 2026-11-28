@@ -26,3 +26,11 @@
 - Added absolute and percentage changes, totals for daily-total metrics, averages, extrema, and seven-day averages.
 - Added aliases for the retired `pages_read_last_night`, `imc`, and `wight` properties.
 - Added Kotlin tests covering parsing, gaps, legacy aliases, zero denominators, summaries, month boundaries, and complete versus incomplete net-worth snapshots.
+
+## 2026-11-29 — historical analytics UI
+
+- Added Kotlin-owned summaries for 7, 30, 90, and 365-day ranges.
+- Added an Analytics navigation page with Health, Activity, and Finance domains.
+- Added metric and range selectors, summary cards, source-note links, and responsive native-SVG line charts.
+- Added net-worth history as a first-class finance metric while retaining separate balance, value, pension, and quantity series.
+- Prepared version 0.2.0 for release.
