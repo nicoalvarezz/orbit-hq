@@ -166,10 +166,19 @@
 .orbit-line-chart svg { display: block; width: 100%; min-width: 0; height: auto; max-height: 290px; overflow: visible; }
 .orbit-line-chart .grid { stroke: var(--background-modifier-border); stroke-width: 1; }
 .orbit-line-chart .series-line { stroke: var(--orbit-accent); stroke-width: 2.75; stroke-linecap: round; filter: drop-shadow(0 1px 3px color-mix(in srgb, var(--orbit-accent) 35%, transparent)); }
-.orbit-line-chart .series-point { fill: var(--orbit-accent); stroke: var(--background-secondary); stroke-width: 2; }
+.orbit-line-chart .series-point { fill: var(--orbit-accent); stroke: var(--background-secondary); stroke-width: 2; outline: none; transition: r 120ms ease; }
+.orbit-line-chart .series-point:focus, .orbit-line-chart .series-point.hovered { stroke: var(--text-normal); stroke-width: 2.5; }
 .orbit-line-chart .axis-label { fill: var(--text-faint); font-family: var(--font-interface); font-size: 10px; }
 .orbit-line-chart .y-label { text-anchor: end; }
 .orbit-line-chart .x-label { text-anchor: middle; }
+.orbit-line-chart .hover-target { fill: transparent; cursor: crosshair; touch-action: pan-y; }
+.orbit-line-chart .hover-guide { stroke: var(--orbit-accent); stroke-width: 1; stroke-dasharray: 4 4; opacity: .58; pointer-events: none; }
+.orbit-line-chart .hover-ring { fill: var(--background-secondary); stroke: var(--orbit-accent); stroke-width: 3; pointer-events: none; }
+.orbit-line-chart .chart-tooltip { pointer-events: none; filter: drop-shadow(0 5px 12px rgb(0 0 0 / 24%)); }
+.orbit-line-chart .chart-tooltip rect { fill: var(--background-primary-alt); stroke: color-mix(in srgb, var(--orbit-accent) 55%, var(--background-modifier-border)); stroke-width: 1; }
+.orbit-line-chart .chart-tooltip text { font-family: var(--font-interface); }
+.orbit-line-chart .tooltip-date { fill: var(--text-muted); font-size: 10px; }
+.orbit-line-chart .tooltip-value { fill: var(--orbit-accent); font-size: 13px; font-weight: 700; }
 .orbit-chart-empty { min-height: 260px; display: grid; place-content: center; justify-items: center; text-align: center; }
 .orbit-chart-empty strong { font-size: .85rem; }
 .orbit-chart-empty span { margin-top: 5px; color: var(--text-muted); font-size: .7rem; }

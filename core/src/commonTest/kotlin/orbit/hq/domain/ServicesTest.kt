@@ -30,6 +30,49 @@ class ServicesTest {
     }
 
     @Test
+    fun treatsPastScheduledOpenTasksAsOverdue() {
+        val config = OrbitConfig(
+            "Daily", "Projects", "TaskForge.md", emptyList(), emptyList(), listOf("Machine"), 80, 50, 30,
+        )
+        val taskNote = Note(
+            "TaskForge.md",
+            "TaskForge",
+            0.0,
+            0.0,
+            emptyMap(),
+            emptyList(),
+            "- [ ] Planned work ⏳ 2026-11-24\n- [x] Finished work ⏳ 2026-11-24 ✅ 2026-11-25",
+        )
+
+        val state = DashboardService().calculate(listOf(taskNote), config, "2026-11-29", 1.0)
+
+        assertEquals(1, state.metrics.single { it.id == "overdue" }.value)
+        assertEquals("Task scheduled 2026-11-24", state.attention.single().reason)
+    }
+
+    @Test
+    fun countsTaskOnlyOnceWhenDueAndScheduledDatesArePast() {
+        val config = OrbitConfig(
+            "Daily", "Projects", "TaskForge.md", emptyList(), emptyList(), emptyList(), 80, 50, 30,
+        )
+        val taskNote = Note(
+            "TaskForge.md",
+            "TaskForge",
+            0.0,
+            0.0,
+            emptyMap(),
+            emptyList(),
+            "- [ ] Late work ⏳ 2026-11-24 📅 2026-11-28",
+        )
+
+        val state = DashboardService().calculate(listOf(taskNote), config, "2026-11-29", 1.0)
+
+        assertEquals(1, state.metrics.single { it.id == "overdue" }.value)
+        assertEquals(1, state.attention.size)
+        assertEquals("Task due 2026-11-28", state.attention.single().reason)
+    }
+
+    @Test
     fun rejectsUnsafeConfigurationPaths() {
         val config = OrbitConfig("../Daily", "Projects", "TaskForge.md", emptyList(), emptyList(), emptyList(), 80, 50, 30)
         assertTrue(validateConfig(config).any { it.field == "dailyFolder" })

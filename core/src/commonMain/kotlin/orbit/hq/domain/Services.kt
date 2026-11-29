@@ -49,7 +49,10 @@ class DashboardService {
         val tasks = taskNote?.let(::parseTasks).orEmpty()
         val openTasks = tasks.filterNot(Task::completed)
         val completedTasks = tasks.filter(Task::completed)
-        val overdue = openTasks.filter { it.dueDate != null && it.dueDate < today }
+        val overdue = openTasks.filter { task ->
+            task.dueDate?.let { it < today } == true ||
+                task.scheduledDate?.let { it < today } == true
+        }
         val dueToday = openTasks.filter { it.dueDate == today || it.scheduledDate == today }
         val projects = included.asSequence()
             .filter { it.path.startsWith("${config.projectFolder}/") && it.frontmatter["type"] == "project" }
@@ -70,7 +73,11 @@ class DashboardService {
         }
         val attention = buildList {
             overdue.forEachIndexed { index, task ->
-                add(AttentionItem("overdue-$index", task.text, "Task due ${task.dueDate}", config.overdueWeight, task.sourcePath, "task"))
+                val reason = when {
+                    task.dueDate?.let { it < today } == true -> "Task due ${task.dueDate}"
+                    else -> "Task scheduled ${task.scheduledDate}"
+                }
+                add(AttentionItem("overdue-$index", task.text, reason, config.overdueWeight, task.sourcePath, "task"))
             }
             dueToday.filterNot { it in overdue }.forEachIndexed { index, task ->
                 add(AttentionItem("today-$index", task.text, "Scheduled or due today", config.dueTodayWeight, task.sourcePath, "task"))
@@ -123,7 +130,7 @@ class DashboardService {
             todayFocus = focus,
             metrics = listOf(
                 Metric("open-tasks", "Open tasks", openTasks.size, "Unchecked tasks in ${config.taskFile}"),
-                Metric("overdue", "Overdue", overdue.size, "Open tasks with due dates before $today"),
+                Metric("overdue", "Overdue", overdue.size, "Open tasks due or scheduled before $today"),
                 Metric("projects", "Active projects", projects.count { it.status == "active" }, "Project notes whose status is active"),
                 Metric("inbox", "Inbox", inboxNotes.size, "Notes in configured inboxes or marked resource_status: inbox"),
                 Metric("completed", "Completed", completedTasks.size, "Checked tasks in ${config.taskFile}"),

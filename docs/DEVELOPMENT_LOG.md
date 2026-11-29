@@ -42,3 +42,11 @@
 - Added Catppuccin-compatible semantic colours through Obsidian's theme variables for charts, controls, summaries, and observations.
 - Used green and red only for upward and downward direction, with neutral wording so colour does not imply a health judgment.
 - Prepared version 0.2.1 for release.
+
+## 2026-11-29 — overdue semantics and chart hover
+
+- Aligned Orbit's overdue metric with TaskForge's daily workflow by counting open tasks whose due or scheduled date is before today.
+- Kept each task to one overdue item when both dates are past, preferring the due date in its explanation.
+- Added tests for past scheduled tasks, completed-task exclusion, and duplicate prevention.
+- Added nearest-observation chart hover with a guide line, highlighted marker, exact value, full date, and pointer/touch support.
+- Prepared version 0.2.2 for release.
