@@ -13,20 +13,84 @@
   } = $props();
 
   type Group = "health" | "activity" | "finance";
+  type Accent = "green" | "red" | "orange" | "purple" | "blue" | "cyan" | "pink";
+  interface MetricVariant {
+    label: string;
+    seriesId: string;
+    accent: Accent;
+  }
+  interface MetricFamily {
+    id: string;
+    label: string;
+    variants: MetricVariant[];
+  }
+
   const ranges = [
     { days: 7, label: "7D" },
     { days: 30, label: "30D" },
     { days: 90, label: "90D" },
     { days: 365, label: "1Y" }
   ];
-  const defaults: Record<Group, string> = {
-    health: "sleep_hours",
-    activity: "steps_walked",
-    finance: "net_worth_eur"
+  const metricFamilies: Record<Group, MetricFamily[]> = {
+    health: [
+      {
+        id: "sleep", label: "Sleep", variants: [
+          { label: "Hours", seriesId: "sleep_hours", accent: "blue" },
+          { label: "Score", seriesId: "sleep_score", accent: "purple" }
+        ]
+      },
+      {
+        id: "body", label: "Body", variants: [
+          { label: "Weight", seriesId: "weight", accent: "pink" },
+          { label: "BMI", seriesId: "bmi", accent: "orange" },
+          { label: "Body fat", seriesId: "body_fat", accent: "red" }
+        ]
+      }
+    ],
+    activity: [
+      { id: "steps", label: "Steps", variants: [{ label: "Steps", seriesId: "steps_walked", accent: "green" }] },
+      { id: "reading", label: "Reading", variants: [{ label: "Pages", seriesId: "pages_read", accent: "orange" }] }
+    ],
+    finance: [
+      { id: "net-worth", label: "Net worth", variants: [{ label: "Net worth", seriesId: "net_worth_eur", accent: "green" }] },
+      { id: "cash", label: "Cash", variants: [{ label: "Balance", seriesId: "bank_account_balance_eur", accent: "cyan" }] },
+      {
+        id: "vusa", label: "VUSA", variants: [
+          { label: "Value", seriesId: "vusa_value_eur", accent: "green" },
+          { label: "Quantity", seriesId: "vusa_quantity", accent: "blue" }
+        ]
+      },
+      {
+        id: "vwce", label: "VWCE", variants: [
+          { label: "Value", seriesId: "vwce_value_eur", accent: "green" },
+          { label: "Quantity", seriesId: "vwce_quantity", accent: "blue" }
+        ]
+      },
+      {
+        id: "bitcoin", label: "Bitcoin", variants: [
+          { label: "Value", seriesId: "btc_value_eur", accent: "orange" },
+          { label: "Quantity", seriesId: "btc_quantity", accent: "purple" }
+        ]
+      },
+      {
+        id: "solana", label: "Solana", variants: [
+          { label: "Value", seriesId: "sol_value_eur", accent: "purple" },
+          { label: "Quantity", seriesId: "sol_quantity", accent: "blue" }
+        ]
+      },
+      {
+        id: "pensions", label: "Pensions", variants: [
+          { label: "Bank of Ireland", seriesId: "bank_of_ireland_pension_eur", accent: "green" },
+          { label: "Zurich", seriesId: "zurich_pension_eur", accent: "purple" }
+        ]
+      }
+    ]
   };
+  const defaults: Record<Group, string> = { health: "sleep", activity: "steps", finance: "net-worth" };
 
   let group = $state<Group>("health");
-  let selectedId = $state(defaults.health);
+  let selectedFamilyId = $state(defaults.health);
+  let selectedId = $state("sleep_hours");
   let rangeDays = $state(30);
 
   const netWorthSeries = $derived<HistoricalSeries>({
@@ -43,12 +107,16 @@
     summary: analytics.netWorth.summary,
     windows: analytics.netWorth.windows
   });
-  const availableSeries = $derived.by(() =>
-    group === "finance"
-      ? [netWorthSeries, ...analytics.series.filter((series) => series.group === group)]
-      : analytics.series.filter((series) => series.group === group)
+  const allSeries = $derived([netWorthSeries, ...analytics.series]);
+  const availableFamilies = $derived(metricFamilies[group]);
+  const selectedFamily = $derived(
+    availableFamilies.find((family) => family.id === selectedFamilyId) ?? availableFamilies[0]
   );
-  const selectedSeries = $derived(availableSeries.find((series) => series.id === selectedId) ?? availableSeries[0]);
+  const selectedVariant = $derived(
+    selectedFamily?.variants.find((variant) => variant.seriesId === selectedId) ?? selectedFamily?.variants[0]
+  );
+  const selectedSeries = $derived(allSeries.find((series) => series.id === selectedVariant?.seriesId));
+  const accent = $derived<Accent>(selectedVariant?.accent ?? "purple");
   const visiblePoints = $derived(selectedSeries?.points.slice(-rangeDays) ?? []);
   const rangeSummary = $derived(
     selectedSeries?.windows.find((window) => window.days === rangeDays)?.summary ??
@@ -61,7 +129,14 @@
 
   function selectGroup(next: Group) {
     group = next;
-    selectedId = defaults[next];
+    const family = metricFamilies[next][0];
+    selectedFamilyId = family.id;
+    selectedId = family.variants[0].seriesId;
+  }
+
+  function selectFamily(family: MetricFamily) {
+    selectedFamilyId = family.id;
+    selectedId = family.variants[0].seriesId;
   }
 
   function emptySummary(): HistoricalSummary {
@@ -95,12 +170,12 @@
   }).format(new Date(`${date}T12:00:00`));
 </script>
 
-<div class="orbit-analytics">
+<div class={`orbit-analytics accent-${accent}`}>
   <div class="orbit-analytics-toolbar">
-    <div class="orbit-segmented" aria-label="Analytics domain">
-      <button class:active={group === "health"} onclick={() => selectGroup("health")}>Health</button>
-      <button class:active={group === "activity"} onclick={() => selectGroup("activity")}>Activity</button>
-      <button class:active={group === "finance"} onclick={() => selectGroup("finance")}>Finance</button>
+    <div class="orbit-segmented orbit-domain-tabs" aria-label="Analytics domain">
+      <button class="health" class:active={group === "health"} onclick={() => selectGroup("health")}>Health</button>
+      <button class="activity" class:active={group === "activity"} onclick={() => selectGroup("activity")}>Activity</button>
+      <button class="finance" class:active={group === "finance"} onclick={() => selectGroup("finance")}>Finance</button>
     </div>
     <div class="orbit-segmented compact" aria-label="Analytics date range">
       {#each ranges as range}
@@ -110,26 +185,41 @@
   </div>
 
   <div class="orbit-metric-tabs" aria-label="Metric">
-    {#each availableSeries as series}
-      <button class:active={selectedSeries?.id === series.id} onclick={() => selectedId = series.id}>
-        {series.label}
+    {#each availableFamilies as family}
+      <button class:active={selectedFamily?.id === family.id} onclick={() => selectFamily(family)}>
+        {family.label}
       </button>
     {/each}
   </div>
 
+  {#if selectedFamily && selectedFamily.variants.length > 1}
+    <div class="orbit-variant-tabs" aria-label={`${selectedFamily.label} measurement`}>
+      {#each selectedFamily.variants as variant}
+        <button class:active={selectedId === variant.seriesId} onclick={() => selectedId = variant.seriesId}>
+          <span class={`orbit-color-dot accent-${variant.accent}`}></span>{variant.label}
+        </button>
+      {/each}
+    </div>
+  {/if}
+
   {#if selectedSeries}
     <section class="orbit-analytics-summary">
-      <article>
+      <article class="latest">
         <span>Latest</span>
         <strong>{formatValue(rangeSummary.latestValue, selectedSeries.unit)}</strong>
         <small>{rangeSummary.latestDate ? longDate(rangeSummary.latestDate) : "No observation"}</small>
       </article>
-      <article>
+      <article
+        class="change"
+        class:direction-up={(rangeSummary.absoluteChange ?? 0) > 0}
+        class:direction-down={(rangeSummary.absoluteChange ?? 0) < 0}
+        title="Colour shows direction only, not whether the change is good or bad."
+      >
         <span>Change</span>
         <strong>{formatChange(rangeSummary, selectedSeries.unit)}</strong>
-        <small>Versus previous observation</small>
+        <small>Direction only · versus previous</small>
       </article>
-      <article>
+      <article class="aggregate">
         <span>{selectedSeries.kind === "DAILY_TOTAL" ? "Period total" : "Period average"}</span>
         <strong>{formatValue(
           selectedSeries.kind === "DAILY_TOTAL" ? rangeSummary.total : rangeSummary.average,
@@ -137,7 +227,7 @@
         )}</strong>
         <small>{rangeDays}-day selected range</small>
       </article>
-      <article>
+      <article class="coverage">
         <span>Coverage</span>
         <strong>{rangeSummary.observationCount}/{rangeSummary.totalPointCount}</strong>
         <small>Valid observations</small>
@@ -147,12 +237,12 @@
     <section class="orbit-panel orbit-history-panel">
       <div class="orbit-panel-head">
         <div>
-          <p class="orbit-label">{selectedSeries.group} · {selectedSeries.unit}</p>
+          <p class="orbit-label">{selectedFamily.label} · {selectedVariant?.label} · {selectedSeries.unit}</p>
           <h2>{selectedSeries.label}</h2>
         </div>
         <span class="orbit-history-range">{rangeDays} days</span>
       </div>
-      <LineChart points={visiblePoints} label={selectedSeries.label} unit={selectedSeries.unit} />
+      <LineChart points={visiblePoints} label={selectedSeries.label} unit={selectedSeries.unit} {accent} />
     </section>
 
     <section class="orbit-panel orbit-observations">

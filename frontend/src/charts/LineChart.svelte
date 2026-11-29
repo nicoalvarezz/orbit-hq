@@ -1,10 +1,11 @@
 <script lang="ts">
   import type { HistoricalPoint } from "../../../plugin/src/types/dashboard";
 
-  let { points, label, unit }: {
+  let { points, label, unit, accent = "purple" }: {
     points: HistoricalPoint[];
     label: string;
     unit: string;
+    accent?: string;
   } = $props();
 
   const width = 720;
@@ -51,7 +52,7 @@
   }).format(new Date(`${date}T12:00:00`));
 </script>
 
-<div class="orbit-line-chart">
+<div class={`orbit-line-chart accent-${accent}`}>
   {#if validValues.length}
     <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`${label} history in ${unit}`}>
       <title>{label} history</title>

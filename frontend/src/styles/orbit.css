@@ -114,29 +114,59 @@
 .orbit-timeline button { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; min-height: 62px; padding: 10px 20px; border: 0; border-bottom: 1px solid var(--background-modifier-border); border-radius: 0; color: var(--text-normal); background: transparent; box-shadow: none; text-align: left; }
 .orbit-timeline time { color: var(--text-faint); font-size: .68rem; }
 .orbit-alert { margin-bottom: 16px; padding: 11px 14px; color: var(--text-error); border: 1px solid var(--background-modifier-error); border-radius: var(--ohq-radius); background: var(--background-modifier-error-hover); font-size: .8rem; }
-.orbit-analytics { display: grid; gap: 18px; }
+.orbit-analytics {
+  --orbit-accent: var(--color-purple);
+  --orbit-accent-soft: color-mix(in srgb, var(--orbit-accent) 13%, transparent);
+  display: grid;
+  gap: 18px;
+}
+.orbit-hq-host .accent-green { --orbit-accent: var(--color-green); }
+.orbit-hq-host .accent-red { --orbit-accent: var(--color-red); }
+.orbit-hq-host .accent-orange { --orbit-accent: var(--color-orange); }
+.orbit-hq-host .accent-purple { --orbit-accent: var(--color-purple); }
+.orbit-hq-host .accent-blue { --orbit-accent: var(--color-blue); }
+.orbit-hq-host .accent-cyan { --orbit-accent: var(--color-cyan); }
+.orbit-hq-host .accent-pink { --orbit-accent: var(--color-pink); }
 .orbit-analytics-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .orbit-segmented { display: inline-flex; align-items: center; gap: 3px; padding: 3px; border: 1px solid var(--background-modifier-border); border-radius: 9px; background: var(--background-secondary); }
 .orbit-segmented button { min-height: 34px; padding: 0 14px; border: 0; border-radius: 6px; color: var(--text-muted); background: transparent; box-shadow: none; font-size: .76rem; }
 .orbit-segmented button:hover { color: var(--text-normal); background: var(--background-modifier-hover); }
-.orbit-segmented button.active { color: var(--text-normal); background: var(--interactive-normal); font-weight: 600; }
+.orbit-segmented button.active { color: var(--orbit-accent, var(--text-normal)); background: var(--orbit-accent-soft, var(--interactive-normal)); font-weight: 650; }
+.orbit-domain-tabs .health.active { --orbit-accent: var(--color-purple); --orbit-accent-soft: color-mix(in srgb, var(--color-purple) 14%, transparent); }
+.orbit-domain-tabs .activity.active { --orbit-accent: var(--color-orange); --orbit-accent-soft: color-mix(in srgb, var(--color-orange) 14%, transparent); }
+.orbit-domain-tabs .finance.active { --orbit-accent: var(--color-green); --orbit-accent-soft: color-mix(in srgb, var(--color-green) 14%, transparent); }
 .orbit-segmented.compact button { min-width: 42px; padding-inline: 9px; }
 .orbit-metric-tabs { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: thin; }
 .orbit-metric-tabs button { flex: none; min-height: 34px; padding: 0 12px; border: 1px solid var(--background-modifier-border); border-radius: 99px; color: var(--text-muted); background: transparent; box-shadow: none; font-size: .72rem; }
 .orbit-metric-tabs button:hover, .orbit-metric-tabs button.active { color: var(--text-normal); background: var(--background-modifier-hover); }
-.orbit-metric-tabs button.active { color: var(--text-accent); border-color: var(--interactive-accent); }
+.orbit-metric-tabs button.active { color: var(--orbit-accent); border-color: var(--orbit-accent); background: var(--orbit-accent-soft); }
+.orbit-variant-tabs { display: flex; align-items: center; gap: 5px; width: fit-content; margin-top: -8px; padding: 3px; border-radius: 8px; background: var(--background-secondary); }
+.orbit-variant-tabs button { display: flex; align-items: center; gap: 7px; min-height: 30px; padding: 0 10px; border: 0; border-radius: 6px; color: var(--text-muted); background: transparent; box-shadow: none; font-size: .68rem; }
+.orbit-variant-tabs button:hover { color: var(--text-normal); background: var(--background-modifier-hover); }
+.orbit-variant-tabs button.active { color: var(--text-normal); background: var(--background-modifier-hover); font-weight: 600; }
+.orbit-color-dot { --orbit-accent: var(--text-faint); width: 8px; height: 8px; border-radius: 50%; background: var(--orbit-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--orbit-accent) 14%, transparent); }
 .orbit-analytics-summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-.orbit-analytics-summary article { min-width: 0; min-height: 106px; display: flex; flex-direction: column; padding: 15px 16px; border: 1px solid var(--background-modifier-border); border-radius: var(--ohq-radius); background: var(--background-secondary); }
+.orbit-analytics-summary article { position: relative; min-width: 0; min-height: 106px; display: flex; flex-direction: column; overflow: hidden; padding: 15px 16px; border: 1px solid var(--background-modifier-border); border-radius: var(--ohq-radius); background: var(--background-secondary); }
+.orbit-analytics-summary article::before { position: absolute; inset: 0 0 auto; height: 3px; content: ""; background: var(--card-accent, var(--orbit-accent)); }
+.orbit-analytics-summary article.latest { --card-accent: var(--orbit-accent); background: linear-gradient(145deg, var(--orbit-accent-soft), var(--background-secondary) 58%); }
+.orbit-analytics-summary article.aggregate { --card-accent: var(--color-orange); background: linear-gradient(145deg, color-mix(in srgb, var(--color-orange) 11%, transparent), var(--background-secondary) 58%); }
+.orbit-analytics-summary article.coverage { --card-accent: var(--color-purple); background: linear-gradient(145deg, color-mix(in srgb, var(--color-purple) 11%, transparent), var(--background-secondary) 58%); }
+.orbit-analytics-summary article.change { --card-accent: var(--text-faint); }
+.orbit-analytics-summary article.change.direction-up { --card-accent: var(--color-green); background: linear-gradient(145deg, color-mix(in srgb, var(--color-green) 12%, transparent), var(--background-secondary) 58%); }
+.orbit-analytics-summary article.change.direction-down { --card-accent: var(--color-red); background: linear-gradient(145deg, color-mix(in srgb, var(--color-red) 12%, transparent), var(--background-secondary) 58%); }
+.orbit-analytics-summary article.change.direction-up strong { color: var(--color-green); }
+.orbit-analytics-summary article.change.direction-down strong { color: var(--color-red); }
 .orbit-analytics-summary article > span { color: var(--text-muted); font-size: .7rem; }
 .orbit-analytics-summary strong { overflow: hidden; margin-top: auto; font-size: clamp(1rem, 2vw, 1.35rem); font-weight: 650; letter-spacing: -.025em; text-overflow: ellipsis; white-space: nowrap; }
 .orbit-analytics-summary small { margin-top: 4px; overflow: hidden; color: var(--text-faint); font-size: .62rem; text-overflow: ellipsis; white-space: nowrap; }
-.orbit-history-panel { min-height: 350px; }
-.orbit-history-range { padding: 4px 8px; border-radius: 99px; color: var(--text-muted); background: var(--background-modifier-hover); font-size: .66rem; }
+.orbit-history-panel { min-height: 350px; border-color: color-mix(in srgb, var(--orbit-accent) 32%, var(--background-modifier-border)); box-shadow: inset 0 1px 0 var(--orbit-accent-soft); }
+.orbit-history-panel .orbit-label { color: var(--orbit-accent); }
+.orbit-history-range { padding: 4px 8px; border-radius: 99px; color: var(--orbit-accent); background: var(--orbit-accent-soft); font-size: .66rem; }
 .orbit-line-chart { width: 100%; min-height: 275px; padding: 8px 14px 12px; }
 .orbit-line-chart svg { display: block; width: 100%; min-width: 0; height: auto; max-height: 290px; overflow: visible; }
 .orbit-line-chart .grid { stroke: var(--background-modifier-border); stroke-width: 1; }
-.orbit-line-chart .series-line { stroke: var(--interactive-accent); stroke-width: 2.5; stroke-linecap: round; }
-.orbit-line-chart .series-point { fill: var(--interactive-accent); stroke: var(--background-secondary); stroke-width: 2; }
+.orbit-line-chart .series-line { stroke: var(--orbit-accent); stroke-width: 2.75; stroke-linecap: round; filter: drop-shadow(0 1px 3px color-mix(in srgb, var(--orbit-accent) 35%, transparent)); }
+.orbit-line-chart .series-point { fill: var(--orbit-accent); stroke: var(--background-secondary); stroke-width: 2; }
 .orbit-line-chart .axis-label { fill: var(--text-faint); font-family: var(--font-interface); font-size: 10px; }
 .orbit-line-chart .y-label { text-anchor: end; }
 .orbit-line-chart .x-label { text-anchor: middle; }
@@ -150,7 +180,7 @@
 .orbit-observation-list button:not(:disabled):hover { background: var(--background-modifier-hover); }
 .orbit-observation-list button:disabled { opacity: .8; }
 .orbit-observation-list button span { color: var(--text-muted); font-size: .75rem; }
-.orbit-observation-list button strong { font-size: .8rem; font-weight: 600; }
+.orbit-observation-list button strong { color: var(--orbit-accent); font-size: .8rem; font-weight: 600; }
 .orbit-mobile-nav { display: none; }
 @container (max-width: 760px) {
   .orbit-shell { display: block; overflow-y: auto; }

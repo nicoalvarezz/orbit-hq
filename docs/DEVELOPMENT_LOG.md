@@ -34,3 +34,11 @@
 - Added metric and range selectors, summary cards, source-note links, and responsive native-SVG line charts.
 - Added net-worth history as a first-class finance metric while retaining separate balance, value, pension, and quantity series.
 - Prepared version 0.2.0 for release.
+
+## 2026-11-29 — analytics colour and grouping
+
+- Grouped investment value and quantity under one asset tab with an internal measurement switch, avoiding incompatible dual axes.
+- Grouped sleep, body measurements, and pensions into related metric families.
+- Added Catppuccin-compatible semantic colours through Obsidian's theme variables for charts, controls, summaries, and observations.
+- Used green and red only for upward and downward direction, with neutral wording so colour does not imply a health judgment.
+- Prepared version 0.2.1 for release.
