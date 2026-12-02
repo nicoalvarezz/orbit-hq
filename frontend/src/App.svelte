@@ -35,7 +35,7 @@
       <span>ORBIT HQ</span>
     </div>
     <div class="orbit-workspace">
-      <span>Personal workspace</span>
+      <span>Indexed {data.noteCount} notes</span>
       <button aria-label="Open Obsidian settings" title="Open Obsidian settings" onclick={openSettings}>
         <span class="orbit-icon" use:obsidianIcon={"settings"}></span>
       </button>
@@ -81,6 +81,17 @@
       <div class="orbit-alert" role="alert"><strong>Configuration needs attention.</strong> {data.configErrors[0].message}</div>
     {/if}
 
+    {#if data.dataIssues?.length}
+      <details class="orbit-panel">
+        <summary>Data needs attention ({data.dataIssues.length})</summary>
+        <ul>
+          {#each data.dataIssues as issue}
+            <li><button class="orbit-link" onclick={() => openPath(issue.path)}>{issue.path}</button> · {issue.field}: {issue.message}</li>
+          {/each}
+        </ul>
+      </details>
+    {/if}
+
     {#if section === "overview"}
       {#if data.todayFocus || data.todayPath}
         <section class="orbit-focus">
@@ -100,7 +111,7 @@
         {#each data.metrics.slice(0, 4) as metric}
           <article title={metric.description}>
             <span>{metric.label}</span>
-            <strong>{metric.value}</strong>
+            <strong>{metric.value ?? "Unknown"}</strong>
           </article>
         {/each}
       </section>
@@ -155,7 +166,7 @@
               {#each data.projects.filter((project) => project.status === "active").slice(0, 5) as project}
                 <button onclick={() => openPath(project.path)}>
                   <span class="orbit-project-icon orbit-icon" use:obsidianIcon={"folder"}></span>
-                  <span><strong>{project.name}</strong><small>{project.area || "Active"}{project.dueDate ? ` · Due ${project.dueDate}` : ""}</small></span>
+                  <span><strong>{project.name}</strong><small>{project.area || "Active"}{project.dueDate ? ` · Due ${project.dueDate}` : ""} · {project.taskCount ? `${project.completedTaskCount ?? 0}/${project.taskCount} recorded tasks complete` : "No recorded tasks"}</small></span>
                   <span class="orbit-chevron orbit-icon" use:obsidianIcon={"chevron-right"}></span>
                 </button>
               {/each}
@@ -187,6 +198,18 @@
               <span class="orbit-pill">{project.status}</span>
               <span class="orbit-chevron orbit-icon" use:obsidianIcon={"chevron-right"}></span>
             </button>
+            <details>
+              <summary>{project.taskCount ? `${project.completedTaskCount ?? 0}/${project.taskCount} recorded tasks complete` : "No recorded tasks"} · {project.relatedNotes?.length ?? 0} related notes</summary>
+              {#if project.relatedNotes?.length}
+                <ul>
+                  {#each project.relatedNotes as path}
+                    <li><button class="orbit-link" onclick={() => openPath(path)}>{path}</button></li>
+                  {/each}
+                </ul>
+              {:else}
+                <p>No related notes recorded.</p>
+              {/if}
+            </details>
           {/each}
         </div>
       </section>
