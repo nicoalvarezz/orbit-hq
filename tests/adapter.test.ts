@@ -2,10 +2,10 @@ import { describe, expect, it } from "vitest";
 import { localDate, safeFrontmatter } from "../plugin/src/adapters/obsidian/dto";
 
 describe("Obsidian DTO conversion", () => {
-  it("normalises scalar and array frontmatter without cache positions", () => {
+  it("preserves structured frontmatter without cache positions", () => {
     expect(safeFrontmatter({ status: "active", tags: ["one", "two"], position: { start: 1 } })).toEqual({
       status: "active",
-      tags: "one, two"
+      tags: ["one", "two"]
     });
   });
 

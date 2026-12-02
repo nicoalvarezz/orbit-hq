@@ -24,11 +24,13 @@ export class OrbitStore {
   readonly state: Readable<DashboardState>;
   private readonly writableState = writable<DashboardState>(EMPTY_STATE);
   private readonly subscription: number;
+  private rolloverTimer?: number;
 
   constructor(settings: OrbitSettings) {
     this.dashboard = new OrbitDashboard(toConfig(settings), localDate());
     this.state = { subscribe: this.writableState.subscribe };
     this.subscription = this.dashboard.subscribe((json) => this.writableState.set(JSON.parse(json) as DashboardState));
+    this.scheduleDateRollover();
   }
 
   updateSettings(settings: OrbitSettings): void {
@@ -36,8 +38,18 @@ export class OrbitStore {
   }
 
   close(): void {
+    if (this.rolloverTimer !== undefined) window.clearTimeout(this.rolloverTimer);
     this.dashboard.unsubscribe(this.subscription);
     this.dashboard.close();
+  }
+
+  private scheduleDateRollover(): void {
+    const now = new Date();
+    const next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 1);
+    this.rolloverTimer = window.setTimeout(() => {
+      this.dashboard.updateDate(localDate());
+      this.scheduleDateRollover();
+    }, Math.max(1000, next.getTime() - now.getTime()));
   }
 }
 

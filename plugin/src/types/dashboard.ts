@@ -1,7 +1,7 @@
 export interface Metric {
   id: string;
   label: string;
-  value: number;
+  value: number | null;
   description: string;
 }
 
@@ -20,6 +20,10 @@ export interface ProjectItem {
   status: string;
   dueDate?: string | null;
   area?: string | null;
+  taskCount: number;
+  completedTaskCount: number;
+  taskCompletion?: number | null;
+  relatedNotes: string[];
 }
 
 export interface ActivityItem {
@@ -40,6 +44,7 @@ export interface DashboardState {
   weeklyActivity: Array<{ date: string; count: number }>;
   historicalAnalytics: HistoricalAnalyticsState;
   configErrors: Array<{ field: string; message: string }>;
+  dataIssues?: Array<{ path: string; field: string; message: string }>;
   generatedAt: number;
 }
 

@@ -9,6 +9,22 @@ data class Note(
     val modified: Double,
     val frontmatter: Map<String, String>,
     val content: String,
+    val context: NoteContext = NoteContext(),
+)
+
+@Serializable
+data class DataIssue(
+    val path: String,
+    val field: String,
+    val message: String,
+)
+
+@Serializable
+data class NoteContext(
+    val projectPaths: List<String> = emptyList(),
+    val explicitProject: Boolean = false,
+    val taskProjects: Map<String, List<String>> = emptyMap(),
+    val issues: List<DataIssue> = emptyList(),
 )
 
 @Serializable
@@ -18,6 +34,8 @@ data class Task(
     val dueDate: String? = null,
     val scheduledDate: String? = null,
     val sourcePath: String,
+    val sourceLine: Int,
+    val projectPaths: List<String> = emptyList(),
 )
 
 @Serializable
@@ -27,6 +45,10 @@ data class Project(
     val status: String,
     val dueDate: String? = null,
     val area: String? = null,
+    val taskCount: Int = 0,
+    val completedTaskCount: Int = 0,
+    val taskCompletion: Double? = null,
+    val relatedNotes: List<String> = emptyList(),
 )
 
 @Serializable
@@ -131,7 +153,7 @@ data class HistoricalAnalyticsState(
 data class Metric(
     val id: String,
     val label: String,
-    val value: Int,
+    val value: Int?,
     val description: String,
 )
 
@@ -150,6 +172,7 @@ data class DashboardState(
     val weeklyActivity: List<ActivityDay> = emptyList(),
     val historicalAnalytics: HistoricalAnalyticsState = HistoricalAnalyticsState(),
     val configErrors: List<ConfigError> = emptyList(),
+    val dataIssues: List<DataIssue> = emptyList(),
     val generatedAt: Double = 0.0,
 )
 

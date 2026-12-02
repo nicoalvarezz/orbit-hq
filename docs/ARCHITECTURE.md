@@ -16,7 +16,7 @@ The TypeScript adapter is the only layer aware of Obsidian. Kotlin owns task par
 
 ## Reactivity and lifecycle
 
-Initial indexing happens once when the plugin loads. Obsidian `metadataCache.changed` and vault create/delete/rename events are debounced per path and translated into Kotlin `upsertNote`/`removeNote` calls. Kotlin combines note, configuration, and date `StateFlow` inputs. A callback subscription emits serialised immutable state. The adapter unregisters event references and clears timers; the view unmounts Svelte; the bridge cancels jobs and its coroutine scope.
+Initial indexing happens when the plugin loads. Obsidian `metadataCache.changed` and vault create/delete/rename events are debounced per path and translated into Kotlin `upsertNote`/`removeNote` calls. A debounced complete refresh runs after interpretation settings change so newly included sources and content mappings are applied. The bridge combines note, configuration, and local-date `StateFlow` inputs; `OrbitStore` advances the date just after local midnight. A callback subscription emits serialised immutable state. The adapter unregisters event references and clears timers; the store clears its rollover timer; the view unmounts Svelte; the bridge cancels jobs and its coroutine scope.
 
 Current MVP recalculates the small dashboard projection after an indexed record changes. It does not reread the whole vault. Selective metric dependency graphs are deferred until profiling shows they are needed.
 
@@ -41,3 +41,7 @@ Current MVP recalculates the small dashboard projection after an indexed record 
 5. **Read-only runtime.** Capture and mutation remain out of scope until conflict-safe, convention-preserving writes are designed and tested.
 6. **Modification events are labelled honestly.** They are “recently changed,” not inferred productivity.
 7. **Opinionated but editable paths.** Folder and task-file defaults provide an initial workflow while remaining configurable.
+
+## Repository integrity note
+
+A post-build reset caused a temporary source/artifact divergence on 2026-12-02. It has been repaired and verified with fresh tests, build, compiled-bridge smoke, and installed-artifact readback. See [`PHASE_1_POC.md`](PHASE_1_POC.md).

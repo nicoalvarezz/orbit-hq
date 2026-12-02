@@ -25,6 +25,16 @@ internal fun calendarDatesEnding(today: String, count: Int): List<String> {
     }.reversed()
 }
 
+internal fun validCalendarDate(value: String?): String? {
+    if (value == null || !Regex("""^\d{4}-\d{2}-\d{2}$""").matches(value)) return null
+    val parts = value.split("-").map(String::toInt)
+    return value.takeIf {
+        parts[0] > 0 &&
+            parts[1] in 1..12 &&
+            parts[2] in 1..daysInMonth(parts[0], parts[1])
+    }
+}
+
 private fun daysInMonth(year: Int, month: Int): Int = when (month) {
     2 -> if (year % 400 == 0 || (year % 4 == 0 && year % 100 != 0)) 29 else 28
     4, 6, 9, 11 -> 30

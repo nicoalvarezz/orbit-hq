@@ -9,6 +9,7 @@ export default class OrbitHqPlugin extends Plugin {
   settings: OrbitSettings = DEFAULT_SETTINGS;
   store!: OrbitStore;
   private index?: VaultIndexAdapter;
+  private refreshTimer?: number;
 
   async onload(): Promise<void> {
     this.settings = { ...DEFAULT_SETTINGS, ...(await this.loadData() as Partial<OrbitSettings> | null) };
@@ -23,6 +24,7 @@ export default class OrbitHqPlugin extends Plugin {
   }
 
   onunload(): void {
+    if (this.refreshTimer !== undefined) window.clearTimeout(this.refreshTimer);
     this.index?.dispose();
     this.store?.close();
     this.app.workspace.detachLeavesOfType(ORBIT_VIEW_TYPE);
@@ -31,6 +33,11 @@ export default class OrbitHqPlugin extends Plugin {
   async persistSettings(): Promise<void> {
     await this.saveData(this.settings);
     this.store.updateSettings(this.settings);
+    if (this.refreshTimer !== undefined) window.clearTimeout(this.refreshTimer);
+    this.refreshTimer = window.setTimeout(() => {
+      this.refreshTimer = undefined;
+      void this.index?.refresh();
+    }, 250);
   }
 
   async activateView(): Promise<void> {

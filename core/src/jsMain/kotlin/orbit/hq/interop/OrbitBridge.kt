@@ -13,9 +13,14 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.contentOrNull
 import kotlin.js.Date
+import orbit.hq.domain.DataIssue
 import orbit.hq.domain.DashboardService
 import orbit.hq.domain.Note
+import orbit.hq.domain.NoteContext
 import orbit.hq.domain.OrbitConfig
 
 @JsExport
@@ -25,6 +30,7 @@ class NoteInput(
     val modified: Double,
     val frontmatterJson: String,
     val content: String,
+    val relationshipsJson: String = "{}",
 )
 
 @JsExport
@@ -46,13 +52,13 @@ class OrbitDashboard(config: ConfigInput, today: String) {
     private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private val notes = MutableStateFlow<Map<String, Note>>(emptyMap())
     private val configuration = MutableStateFlow(config.toDomain())
-    private val currentDate = today
+    private val currentDate = MutableStateFlow(today)
     private val service = DashboardService()
     private val subscriptions = mutableMapOf<Int, Job>()
     private var nextSubscription = 1
 
-    private val state = combine(notes, configuration) { indexedNotes, currentConfig ->
-        service.calculate(indexedNotes.values, currentConfig, currentDate, Date.now())
+    private val state = combine(notes, configuration, currentDate) { indexedNotes, currentConfig, today ->
+        service.calculate(indexedNotes.values, currentConfig, today, Date.now())
     }.distinctUntilChanged()
 
     fun replaceNotes(values: Array<NoteInput>) {
@@ -69,6 +75,10 @@ class OrbitDashboard(config: ConfigInput, today: String) {
 
     fun updateConfig(value: ConfigInput) {
         configuration.value = value.toDomain()
+    }
+
+    fun updateDate(value: String) {
+        currentDate.value = value
     }
 
     fun subscribe(callback: (String) -> Unit): Int {
@@ -103,8 +113,18 @@ private fun ConfigInput.toDomain() = OrbitConfig(
 )
 
 private fun NoteInput.toDomain(json: Json): Note {
+    val issues = mutableListOf<DataIssue>()
     val frontmatter = runCatching {
-        json.decodeFromString<Map<String, String>>(frontmatterJson)
-    }.getOrDefault(emptyMap())
-    return Note(path, basename, modified, frontmatter, content)
+        val metadata = json.parseToJsonElement(frontmatterJson) as JsonObject
+        metadata.mapNotNull { (key, value) ->
+            (value as? JsonPrimitive)?.contentOrNull?.let { key to it }
+        }.toMap()
+    }.getOrElse {
+        issues += DataIssue(path, "frontmatter", "Metadata must be a valid JSON object")
+        emptyMap()
+    }
+    val context = runCatching {
+        json.decodeFromString<NoteContext>(relationshipsJson)
+    }.getOrDefault(NoteContext())
+    return Note(path, basename, modified, frontmatter, content, context.copy(issues = context.issues + issues))
 }
