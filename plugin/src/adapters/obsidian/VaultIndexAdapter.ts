@@ -69,7 +69,6 @@ export class VaultIndexAdapter {
     const isDailyNote = file.path.startsWith(`${settings.dailyFolder}/`) && /^\d{4}-\d{2}-\d{2}\.md$/.test(file.name);
     const needsContent = file.path === settings.taskFile || isDailyNote;
     const content = needsContent ? await this.app.vault.cachedRead(file) : "";
-    const tags = (cache?.tags ?? []).map(({ tag }) => tag);
-    return new NoteInput(file.path, file.basename, file.stat.mtime, file.stat.ctime, JSON.stringify(frontmatter), tags, content);
+    return new NoteInput(file.path, file.basename, file.stat.mtime, JSON.stringify(frontmatter), content);
   }
 }

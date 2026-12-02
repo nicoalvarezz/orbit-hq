@@ -23,3 +23,21 @@ Current MVP recalculates the small dashboard projection after an indexed record 
 ## Interoperability
 
 `@JsExport` exposes `NoteInput`, `ConfigInput`, and `OrbitDashboard`. Arrays and primitives cross the boundary; maps, domain classes, and Flow do not. Frontmatter enters Kotlin as JSON, and dashboard state leaves as JSON. Kotlin runtime, coroutines, and serialization are bundled by Vite into `main.js`.
+
+## Design principles
+
+- Obsidian theme and semantic colour variables provide all colours; the plugin ships no remote assets.
+- The interface uses a compact application shell, accessible empty states, and source-note links rather than a card-heavy administration layout.
+- Desktop uses an internal sidebar, medium panes collapse it to icons, and phone-sized panes use stacked content with bottom navigation.
+- Primary touch targets are at least 44px. Essential actions do not depend on hover or keyboard input.
+- Motion is non-essential and disabled when `prefers-reduced-motion` is active.
+
+## Decisions
+
+1. **One Kotlin/JS browser target.** No additional multiplatform target currently serves the product.
+2. **JSON callback bridge.** Raw Flow and Kotlin collections are not stable TypeScript contracts, so inputs use exported DTOs and output uses JSON snapshots.
+3. **Native SVG charts.** The analytics UI avoids a chart dependency and its associated bundle and accessibility costs.
+4. **Plugin data owns mappings.** Notes remain the source of business data; Obsidian plugin settings define how Orbit HQ interprets them.
+5. **Read-only runtime.** Capture and mutation remain out of scope until conflict-safe, convention-preserving writes are designed and tested.
+6. **Modification events are labelled honestly.** They are “recently changed,” not inferred productivity.
+7. **Opinionated but editable paths.** Folder and task-file defaults provide an initial workflow while remaining configurable.

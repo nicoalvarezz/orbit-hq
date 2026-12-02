@@ -1,8 +1,7 @@
-import { App, PluginSettingTab, Setting } from "obsidian";
+import { PluginSettingTab, Setting, type App } from "obsidian";
 import type OrbitHqPlugin from "./main";
 
 export interface OrbitSettings {
-  schemaVersion: 1;
   dailyFolder: string;
   projectFolder: string;
   taskFile: string;
@@ -15,7 +14,6 @@ export interface OrbitSettings {
 }
 
 export const DEFAULT_SETTINGS: OrbitSettings = {
-  schemaVersion: 1,
   dailyFolder: "00 Human/10 Daily Notes",
   projectFolder: "00 Human/30 Projects",
   taskFile: "TaskForge.md",

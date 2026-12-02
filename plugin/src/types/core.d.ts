@@ -1,6 +1,6 @@
 declare module "@core" {
   export class NoteInput {
-    constructor(path: string, basename: string, modified: number, created: number, frontmatterJson: string, tags: string[], content: string);
+    constructor(path: string, basename: string, modified: number, frontmatterJson: string, content: string);
   }
   export class ConfigInput {
     constructor(
@@ -21,7 +21,6 @@ declare module "@core" {
     upsertNote(note: NoteInput): void;
     removeNote(path: string): void;
     updateConfig(config: ConfigInput): void;
-    updateDate(today: string): void;
     subscribe(callback: (json: string) => void): number;
     unsubscribe(id: number): void;
     close(): void;

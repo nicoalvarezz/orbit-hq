@@ -8,7 +8,7 @@ class ServicesTest {
     @Test
     fun parsesTaskForgeDatesAndCompletion() {
         val note = Note(
-            "TaskForge.md", "TaskForge", 0.0, 0.0, emptyMap(), emptyList(),
+            "TaskForge.md", "TaskForge", 0.0, emptyMap(),
             "- [ ] Important work ➕ 2026-11-20 📅 2026-11-27\n- [x] Done ✅ 2026-11-28",
         )
         val tasks = parseTasks(note)
@@ -23,7 +23,7 @@ class ServicesTest {
         val config = OrbitConfig(
             "Daily", "Projects", "TaskForge.md", emptyList(), emptyList(), listOf("Machine"), 80, 50, 30,
         )
-        val taskNote = Note("TaskForge.md", "TaskForge", 0.0, 0.0, emptyMap(), emptyList(), "- [ ] Late 📅 2026-11-27")
+        val taskNote = Note("TaskForge.md", "TaskForge", 0.0, emptyMap(), "- [ ] Late 📅 2026-11-27")
         val state = DashboardService().calculate(listOf(taskNote), config, "2026-11-28", 1.0)
         assertEquals(80, state.attention.single().score)
         assertEquals("Task due 2026-11-27", state.attention.single().reason)
@@ -38,9 +38,7 @@ class ServicesTest {
             "TaskForge.md",
             "TaskForge",
             0.0,
-            0.0,
             emptyMap(),
-            emptyList(),
             "- [ ] Planned work ⏳ 2026-11-24\n- [x] Finished work ⏳ 2026-11-24 ✅ 2026-11-25",
         )
 
@@ -59,9 +57,7 @@ class ServicesTest {
             "TaskForge.md",
             "TaskForge",
             0.0,
-            0.0,
             emptyMap(),
-            emptyList(),
             "- [ ] Late work ⏳ 2026-11-24 📅 2026-11-28",
         )
 
@@ -93,7 +89,7 @@ class ServicesTest {
     @Test
     fun buildsSevenCalendarDaysAcrossMonthBoundary() {
         val config = OrbitConfig("Daily", "Projects", "TaskForge.md", emptyList(), emptyList(), emptyList(), 80, 50, 30)
-        val daily = Note("Daily/2026-11-01.md", "2026-11-01", 0.0, 0.0, emptyMap(), emptyList(), "## Activity\n- 09:00 [agent] ran.")
+        val daily = Note("Daily/2026-11-01.md", "2026-11-01", 0.0, emptyMap(), "## Activity\n- 09:00 [agent] ran.")
         val state = DashboardService().calculate(listOf(daily), config, "2026-11-01", 1.0)
         assertEquals("2026-10-26", state.weeklyActivity.first().date)
         assertEquals(1, state.weeklyActivity.last().count)

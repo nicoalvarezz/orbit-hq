@@ -138,9 +138,7 @@ class HistoricalAnalyticsTest {
         path = "Daily/$date.md",
         basename = date,
         modified = 0.0,
-        created = 0.0,
         frontmatter = frontmatter,
-        tags = emptyList(),
         content = "",
     )
 }

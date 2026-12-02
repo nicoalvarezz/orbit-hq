@@ -23,9 +23,7 @@ class NoteInput(
     val path: String,
     val basename: String,
     val modified: Double,
-    val created: Double,
     val frontmatterJson: String,
-    val tags: Array<String>,
     val content: String,
 )
 
@@ -48,13 +46,13 @@ class OrbitDashboard(config: ConfigInput, today: String) {
     private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private val notes = MutableStateFlow<Map<String, Note>>(emptyMap())
     private val configuration = MutableStateFlow(config.toDomain())
-    private val currentDate = MutableStateFlow(today)
+    private val currentDate = today
     private val service = DashboardService()
     private val subscriptions = mutableMapOf<Int, Job>()
     private var nextSubscription = 1
 
-    private val state = combine(notes, configuration, currentDate) { indexedNotes, currentConfig, date ->
-        service.calculate(indexedNotes.values, currentConfig, date, Date.now())
+    private val state = combine(notes, configuration) { indexedNotes, currentConfig ->
+        service.calculate(indexedNotes.values, currentConfig, currentDate, Date.now())
     }.distinctUntilChanged()
 
     fun replaceNotes(values: Array<NoteInput>) {
@@ -71,10 +69,6 @@ class OrbitDashboard(config: ConfigInput, today: String) {
 
     fun updateConfig(value: ConfigInput) {
         configuration.value = value.toDomain()
-    }
-
-    fun updateDate(value: String) {
-        currentDate.value = value
     }
 
     fun subscribe(callback: (String) -> Unit): Int {
@@ -112,5 +106,5 @@ private fun NoteInput.toDomain(json: Json): Note {
     val frontmatter = runCatching {
         json.decodeFromString<Map<String, String>>(frontmatterJson)
     }.getOrDefault(emptyMap())
-    return Note(path, basename, modified, created, frontmatter, tags.toList(), content)
+    return Note(path, basename, modified, frontmatter, content)
 }

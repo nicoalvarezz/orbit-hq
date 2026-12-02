@@ -14,13 +14,6 @@ export interface AttentionItem {
   kind: string;
 }
 
-export interface TaskItem {
-  text: string;
-  dueDate?: string | null;
-  scheduledDate?: string | null;
-  sourcePath: string;
-}
-
 export interface ProjectItem {
   name: string;
   path: string;
@@ -42,7 +35,6 @@ export interface DashboardState {
   todayFocus?: string | null;
   metrics: Metric[];
   attention: AttentionItem[];
-  tasks: TaskItem[];
   projects: ProjectItem[];
   activity: ActivityItem[];
   weeklyActivity: Array<{ date: string; count: number }>;
