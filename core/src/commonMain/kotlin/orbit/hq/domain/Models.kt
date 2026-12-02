@@ -7,9 +7,7 @@ data class Note(
     val path: String,
     val basename: String,
     val modified: Double,
-    val created: Double,
     val frontmatter: Map<String, String>,
-    val tags: List<String>,
     val content: String,
 )
 
@@ -19,7 +17,6 @@ data class Task(
     val completed: Boolean,
     val dueDate: String? = null,
     val scheduledDate: String? = null,
-    val completedDate: String? = null,
     val sourcePath: String,
 )
 
@@ -148,7 +145,6 @@ data class DashboardState(
     val todayFocus: String? = null,
     val metrics: List<Metric> = emptyList(),
     val attention: List<AttentionItem> = emptyList(),
-    val tasks: List<Task> = emptyList(),
     val projects: List<Project> = emptyList(),
     val activity: List<ActivityItem> = emptyList(),
     val weeklyActivity: List<ActivityDay> = emptyList(),

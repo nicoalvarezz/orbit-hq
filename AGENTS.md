@@ -9,4 +9,4 @@ Orbit HQ is a standalone, local-first Obsidian plugin repository. The repository
 - Existing vault data is read-only unless a separately reviewed action explicitly permits a write.
 - Never commit vault contents, plugin settings, credentials, generated bundles, Gradle caches, or `node_modules`.
 - Build with `npm run build`; test with `npm test`; type-check with `npm run typecheck`.
-- Keep `docs/IMPLEMENTATION_PLAN.md` and `docs/DECISIONS.md` aligned with implemented—not aspirational—behaviour.
+- Keep documentation aligned with implemented—not aspirational—behaviour.

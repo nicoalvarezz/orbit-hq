@@ -3,7 +3,6 @@ package orbit.hq.domain
 private val taskPattern = Regex("""^\s*-\s+\[([ xX])\]\s+(.+)$""")
 private val duePattern = Regex("""📅\s*(\d{4}-\d{2}-\d{2})""")
 private val scheduledPattern = Regex("""⏳\s*(\d{4}-\d{2}-\d{2})""")
-private val completedPattern = Regex("""✅\s*(\d{4}-\d{2}-\d{2})""")
 private val tokenPattern = Regex("""\s+[➕📅⏳✅]\s*\d{4}-\d{2}-\d{2}.*$""")
 private val isoDatePattern = Regex("""^\d{4}-\d{2}-\d{2}$""")
 
@@ -15,7 +14,6 @@ fun parseTasks(note: Note): List<Task> = note.content.lineSequence().mapNotNull 
         completed = match.groupValues[1].equals("x", ignoreCase = true),
         dueDate = duePattern.find(raw)?.groupValues?.get(1),
         scheduledDate = scheduledPattern.find(raw)?.groupValues?.get(1),
-        completedDate = completedPattern.find(raw)?.groupValues?.get(1),
         sourcePath = note.path,
     )
 }.toList()
@@ -136,7 +134,6 @@ class DashboardService {
                 Metric("completed", "Completed", completedTasks.size, "Checked tasks in ${config.taskFile}"),
             ),
             attention = attention,
-            tasks = openTasks.sortedWith(compareBy<Task> { it.dueDate ?: it.scheduledDate ?: "9999-99-99" }.thenBy { it.text }),
             projects = projects,
             activity = activity,
             weeklyActivity = weeklyActivity,

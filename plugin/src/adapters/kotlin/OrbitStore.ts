@@ -8,7 +8,6 @@ const EMPTY_STATE: DashboardState = {
   noteCount: 0,
   metrics: [],
   attention: [],
-  tasks: [],
   projects: [],
   activity: [],
   weeklyActivity: [],
