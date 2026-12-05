@@ -16,7 +16,7 @@ const screens = [
 const responsiveWidths = [320, 390, 600, 768, 1024, 1440];
 
 for (const screen of screens) {
-  test(`${screen.id} reference render`, async ({ page }) => {
+  test(`${screen.id} reference render @snapshot`, async ({ page }) => {
     await page.setViewportSize({ width: screen.referenceWidth, height: 900 });
     await page.goto(screen.path);
     await page.locator(".orbit-ui").waitFor();

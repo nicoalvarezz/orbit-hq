@@ -24,6 +24,8 @@ They were generated under fixed Chromium, locale, timezone, colour scheme, reduc
 
 Do not run `playwright test --update-snapshots` after these files exist without explicit owner approval for the specific future change. This approval is not advance permission to replace any snapshot. The immutable source references remain under `design/references/orbit-ui/`.
 
+The owner requested on 2026-12-05 that CI stop running pixel-screenshot comparisons for now. Only tests tagged `@snapshot` are excluded from `npm run test:visual:ci`; responsive, interaction, and accessibility checks remain in CI. Run `npm run test:visual` locally for the full suite, including approved baseline comparisons. The baseline files and thresholds have not changed.
+
 ## Linux CI differences
 
 The approved snapshots were captured on macOS. GitHub Actions uses Ubuntu; pixel differences there require inspection, not an automatic tolerance increase or replacement. When a visual check fails, the workflow uploads `test-results/` (actual and diff images plus traces) and `playwright-report/` as a `visual-test-evidence-<sha>` artifact. Compare these with the approved snapshots before proposing platform-specific baselines. Any new Linux baseline requires its own owner approval.

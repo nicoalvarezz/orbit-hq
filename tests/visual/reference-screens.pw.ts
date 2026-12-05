@@ -16,7 +16,7 @@ const screens = [
 const storyUrl = (id: string) => `/iframe.html?id=screens-reference-screens--${id}&viewMode=story`;
 
 for (const [title, id, referenceWidth] of screens) {
-  test(`${title} candidate reference render`, async ({ page }) => {
+  test(`${title} candidate reference render @snapshot`, async ({ page }) => {
     await page.setViewportSize({ width: referenceWidth, height: 900 });
     await page.goto(storyUrl(id));
     await expect(page.getByRole("heading", { name: id === "project-details" ? "Orbit HQ" : title, exact: true }).first()).toBeVisible();

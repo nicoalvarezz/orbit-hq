@@ -60,8 +60,8 @@ jobs:
       - name: Install visual-test browser
         run: npx playwright install --with-deps chromium
 
-      - name: Run visual, interaction, and accessibility tests
-        run: npm run test:visual
+      - name: Run responsive, interaction, and accessibility tests
+        run: npm run test:visual:ci
 
       - name: Upload visual failure evidence
         if: failure()
