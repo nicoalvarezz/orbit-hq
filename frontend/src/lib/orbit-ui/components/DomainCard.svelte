@@ -41,6 +41,6 @@
   button:active { background: var(--orbit-color-surface-pressed); transform: translateY(1px); }
   button :global(.orbit-icon) { color: var(--orbit-color-accent); }
   span { display: flex; min-width: 0; flex-direction: column; }
-  strong { font-size: var(--orbit-font-size-sm); font-weight: var(--orbit-font-weight-medium); }
+  strong { color: var(--orbit-color-text); font-size: var(--orbit-font-size-sm); font-weight: var(--orbit-font-weight-medium); }
   small { color: var(--orbit-color-text-secondary); font-size: var(--orbit-font-size-sm); }
 </style>

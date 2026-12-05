@@ -90,7 +90,6 @@
 .orbit-chevron svg { width: 17px; height: 17px; }
 .orbit-dashboard-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 20px; margin-top: 20px; }
 .orbit-chart-panel { min-height: 310px; }
-.orbit-chart { height: 230px; display: grid; grid-template-columns: repeat(7, 1fr); align-items: end; gap: clamp(7px, 2vw, 18px); padding: 30px 24px 18px; }
 .orbit-bar-column { height: 100%; display: grid; grid-template-rows: minmax(0, 1fr) 20px 16px; justify-items: center; align-items: end; gap: 3px; }
 .orbit-bar { align-self: end; width: min(44px, 76%); min-height: 6px; border-radius: 6px 6px 3px 3px; background: var(--interactive-normal); }
 .orbit-bar.today { background: var(--interactive-accent); }
@@ -217,7 +216,6 @@
   .orbit-list button { grid-template-columns: auto minmax(0, 1fr) auto; min-height: 66px; padding: 10px 14px; }
   .orbit-kind { display: none; }
   .orbit-dashboard-grid { grid-template-columns: 1fr; gap: 14px; }
-  .orbit-chart { gap: 6px; padding-inline: 14px; }
   .orbit-recent { margin-top: 14px; }
   .orbit-activity-row { grid-template-columns: 1fr; }
   .orbit-activity-row button { border-right: 0; min-height: 54px; }

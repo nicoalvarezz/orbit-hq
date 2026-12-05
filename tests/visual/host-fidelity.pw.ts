@@ -1,4 +1,10 @@
+import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
+
+// Load the plugin's legacy CSS alongside the Storybook component styles. Its
+// selectors must not accidentally reshape the adopted Orbit UI components.
+const legacyStyles = readFileSync(new URL("../../frontend/src/styles/orbit.css", import.meta.url), "utf8")
+  .replace(/^@import .*;$/gm, "");
 
 const screens = [
   ["production-home", "Orbit HQ"],
@@ -12,10 +18,12 @@ for (const [screen, title] of screens) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(`/iframe.html?id=screens-${screen}--recorded-values&viewMode=story`);
       await expect(page.getByRole("heading", { name: title, exact: true })).toBeVisible();
+      await page.addStyleTag({ content: legacyStyles });
       await page.addStyleTag({ content: `
         html { font-size: 12px; --font-interface: system-ui;
           --background-primary: #202034; --background-secondary: #171728;
           --text-normal: #aabbcc; }
+        h1, h2, h3, strong { color: #00aaff; }
       ` });
       await page.locator(".orbit-ui").evaluate((element) => element.setAttribute("data-theme", "auto"));
       await page.evaluate(() => document.fonts.ready);
@@ -37,8 +45,21 @@ for (const [screen, title] of screens) {
         contentMax: "1120px"
       });
       expect(observed.fontFamily).toContain("Inter Variable");
+      await expect(page.getByRole("heading", { name: title, exact: true })).toHaveCSS("color", "rgb(238, 238, 238)");
       if (screen !== "production-wealth") expect(observed.surface).toBe("rgb(40, 44, 56)");
+      if (screen === "production-home") {
+        await expect(page.getByRole("region", { name: "Daily summary" }).locator("strong").first())
+          .toHaveCSS("color", "rgb(238, 238, 238)");
+      }
       expect(observed.width).toBeLessThanOrEqual(width);
+      if (screen === "production-wealth") {
+        const chart = page.getByRole("group", { name: "Tracked net worth", exact: true }).locator("svg");
+        const card = page.getByRole("group", { name: "Tracked net worth", exact: true }).locator("xpath=ancestor::section[1]");
+        const chartBox = await chart.boundingBox();
+        const cardBox = await card.boundingBox();
+        expect(chartBox?.width).toBeGreaterThan((cardBox?.width ?? 0) * 0.8);
+        expect(chartBox?.height).toBeGreaterThan(50);
+      }
       if (width === 1085) {
         await page.screenshot({ path: testInfo.outputPath(`${screen}-host-dark-1085.png`), fullPage: true });
       }

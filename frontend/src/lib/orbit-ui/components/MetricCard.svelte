@@ -28,6 +28,7 @@
   span { font-size: var(--orbit-font-size-sm); }
   strong {
     margin-top: auto;
+    color: var(--orbit-color-text);
     font-size: var(--orbit-font-size-xl);
     font-weight: var(--orbit-font-weight-semibold);
     line-height: var(--orbit-line-height-tight);

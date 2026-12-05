@@ -1,7 +1,7 @@
 {
   "id": "orbit-hq",
   "name": "Orbit HQ",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "minAppVersion": "1.8.0",
   "description": "A local-first command centre for your Obsidian vault.",
   "author": "Nico",

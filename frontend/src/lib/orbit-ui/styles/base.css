@@ -36,6 +36,10 @@
   margin-block: 0;
 }
 
+.orbit-ui :is(h1, h2, h3, strong) {
+  color: var(--orbit-color-text);
+}
+
 .orbit-ui :where(button:disabled, input:disabled, select:disabled) {
   cursor: not-allowed;
 }
