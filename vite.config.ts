@@ -3,15 +3,27 @@ import { defineConfig } from "vite";
 import { resolve } from "node:path";
 import { copyFileSync } from "node:fs";
 
+function manifestPlugin() {
+  let isPluginBundle = false;
+  return {
+    name: "orbit-manifest",
+    apply: "build" as const,
+    configResolved(config: { build: { lib: unknown } }) {
+      // Storybook can reuse this Vite config, but only the plugin library build
+      // should package Obsidian's manifest into dist/.
+      isPluginBundle = Boolean(config.build.lib);
+    },
+    closeBundle() {
+      if (!isPluginBundle) return;
+      copyFileSync(resolve(__dirname, "manifest.json"), resolve(__dirname, "dist/manifest.json"));
+    }
+  };
+}
+
 export default defineConfig({
   plugins: [
     svelte(),
-    {
-      name: "orbit-manifest",
-      closeBundle() {
-        copyFileSync(resolve(__dirname, "manifest.json"), resolve(__dirname, "dist/manifest.json"));
-      }
-    }
+    manifestPlugin()
   ],
   resolve: {
     alias: {
