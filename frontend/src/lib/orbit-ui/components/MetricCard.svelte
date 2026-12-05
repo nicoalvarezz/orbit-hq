@@ -23,7 +23,7 @@
 </Card>
 
 <style>
-  .orbit-metric { display: flex; min-height: 3rem; flex-direction: column; }
+  .orbit-metric { display: flex; min-height: 48px; flex-direction: column; }
   span, small { color: var(--orbit-color-text-secondary); }
   span { font-size: var(--orbit-font-size-sm); }
   strong {

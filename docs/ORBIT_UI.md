@@ -42,7 +42,7 @@ The following exact colours are **measured** dominant pixels from the 12 referen
 
 Typography scale, muted text, spacing, radii, dimensions, focus treatment, timing, easing, and responsive thresholds are **inferred** from raster measurements and accessibility requirements. They remain owner-reviewable decisions, not claimed source values.
 
-The deterministic preview self-hosts Inter from the npm package. Production prefers Obsidian’s interface font through `--font-interface`; no runtime network asset is used.
+The deterministic preview and plugin self-host Inter from the npm package. The plugin inlines the font into `styles.css` so no extra file or network asset is needed. Orbit UI's scale uses fixed pixel tokens to preserve the approved Storybook dimensions when Obsidian changes its root font size; the legacy application shell still uses Obsidian's interface font.
 
 ## Themes
 
@@ -119,7 +119,7 @@ These are deterministic demonstration screens, not live vault-backed production 
 
 ## Live plugin adoption
 
-The production Obsidian view now renders `HomeDashboardScreen`, `ProjectPortfolioScreen`, and `WealthScreen` using the existing read-only dashboard snapshot. `frontend/src/screens/productionModels.ts` maps only observed counts, project paths/status/task totals, focus, and attention; no demo priorities, agent briefing, project creation, or inferred next actions are shown. Wealth ranges filter recorded dates and its investment views read the existing historical series; no preview values or budget estimates enter production. The prior historical analytics and activity screens remain available.
+The production Obsidian view now renders `HomeDashboardScreen`, `ProjectPortfolioScreen`, and `WealthScreen` using the existing read-only dashboard snapshot. The approved dark Orbit palette is used in dark-mode Obsidian; light-mode Obsidian still uses the inferred compatibility theme. `frontend/src/screens/productionModels.ts` maps only observed counts, project paths/status/task totals, focus, and attention; no demo priorities, agent briefing, project creation, or inferred next actions are shown. Additional observed metrics and weekly activity are available under “More vault activity” on Home. Wealth ranges filter recorded dates and its investment views read the existing historical series; no preview values or budget estimates enter production. The prior historical analytics and activity screens remain available.
 
 The remaining eight reference screens (including project details) are **not production views**: their screenshot-specific fields do not exist in the current snapshot. Their Storybook previews remain illustrative pending a separately specified data contract. The production stories under `Screens/Production home`, `Screens/Production projects`, and `Screens/Production wealth` exercise recorded and empty states with anonymised fixtures. Desktop Obsidian and physical mobile verification remain outstanding.
 

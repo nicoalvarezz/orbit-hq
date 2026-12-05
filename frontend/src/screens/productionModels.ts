@@ -7,9 +7,14 @@ const dateFormat = new Intl.DateTimeFormat(undefined, { weekday: "long", day: "n
 export function homeModel(data: DashboardState): HomeDashboardModel {
   return {
     date: dateFormat.format(new Date(data.generatedAt)),
-    metrics: data.metrics.length
-      ? data.metrics.map((metric) => ({ label: metric.label, value: metric.value ?? "Unknown" }))
-      : [{ label: "Indexed notes", value: data.noteCount }],
+    metrics: [
+      data.metrics.find((metric) => metric.id === "open-tasks"),
+      { id: "attention", label: "Needs attention", value: data.attention.length },
+      data.metrics.find((metric) => metric.id === "projects")
+    ].filter((metric): metric is NonNullable<typeof metric> => metric != null)
+      .map((metric) => ({ label: metric.label, value: metric.value ?? "Unknown" })),
+    additionalMetrics: data.metrics.filter((metric) => !["open-tasks", "projects"].includes(metric.id))
+      .map((metric) => ({ label: metric.label, value: metric.value ?? "Unknown" })),
     priorities: [],
     attention: data.attention.slice(0, 6).map((item) => ({
       id: item.path,
@@ -20,8 +25,7 @@ export function homeModel(data: DashboardState): HomeDashboardModel {
     domains: [
       { id: "projects", title: "Projects", detail: `${data.projects.length} recorded`, icon: "folder" },
       { id: "wealth", title: "Wealth", detail: "Recorded finance history", icon: "wallet" },
-      { id: "analytics", title: "Analytics", detail: "Vault history", icon: "database" },
-      { id: "activity", title: "Activity", detail: `${data.activity.length} recent changes`, icon: "calendar" }
+      { id: "analytics", title: "Analytics", detail: "Vault history", icon: "database" }
     ],
     focus: data.todayFocus ?? undefined,
     focusAction: Boolean(data.todayPath),

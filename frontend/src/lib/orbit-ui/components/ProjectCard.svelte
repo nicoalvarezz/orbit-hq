@@ -44,7 +44,7 @@
   .orbit-project-card {
     display: flex;
     min-width: 0;
-    min-height: 14rem;
+    min-height: 224px;
     flex-direction: column;
     gap: var(--orbit-space-2);
     padding: var(--orbit-space-4);

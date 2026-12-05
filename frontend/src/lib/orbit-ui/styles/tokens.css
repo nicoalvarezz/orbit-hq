@@ -24,15 +24,16 @@
   --orbit-color-progress-track: #3f4353;
   --orbit-color-progress-fill: #b4b7fa;
 
-  /* Inferred foundations: the references do not provide source design values. */
-  --orbit-font-family: var(--font-interface, "Inter Variable", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
-  --orbit-font-size-xs: 0.75rem;
-  --orbit-font-size-sm: 0.875rem;
-  --orbit-font-size-md: 1rem;
-  --orbit-font-size-lg: 1.25rem;
-  --orbit-font-size-xl: 1.5rem;
-  --orbit-font-size-2xl: 2rem;
-  --orbit-font-size-display: 2.75rem;
+  /* Inferred foundations: match the approved 16px-root Storybook scale
+     inside Obsidian's adjustable root. */
+  --orbit-font-family: "Inter Variable", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --orbit-font-size-xs: 12px;
+  --orbit-font-size-sm: 14px;
+  --orbit-font-size-md: 16px;
+  --orbit-font-size-lg: 20px;
+  --orbit-font-size-xl: 24px;
+  --orbit-font-size-2xl: 32px;
+  --orbit-font-size-display: 44px;
   --orbit-font-weight-regular: 400;
   --orbit-font-weight-medium: 500;
   --orbit-font-weight-semibold: 600;
@@ -41,30 +42,30 @@
   --orbit-line-height-body: 1.45;
   --orbit-line-height-relaxed: 1.6;
 
-  --orbit-space-1: 0.25rem;
-  --orbit-space-2: 0.5rem;
-  --orbit-space-3: 0.75rem;
-  --orbit-space-4: 1rem;
-  --orbit-space-5: 1.25rem;
-  --orbit-space-6: 1.5rem;
-  --orbit-space-7: 2rem;
-  --orbit-space-8: 2.5rem;
-  --orbit-space-9: 3rem;
-  --orbit-space-10: 4rem;
+  --orbit-space-1: 4px;
+  --orbit-space-2: 8px;
+  --orbit-space-3: 12px;
+  --orbit-space-4: 16px;
+  --orbit-space-5: 20px;
+  --orbit-space-6: 24px;
+  --orbit-space-7: 32px;
+  --orbit-space-8: 40px;
+  --orbit-space-9: 48px;
+  --orbit-space-10: 64px;
 
-  --orbit-radius-sm: 0.375rem;
-  --orbit-radius-md: 0.5rem;
-  --orbit-radius-lg: 0.75rem;
-  --orbit-radius-xl: 1rem;
+  --orbit-radius-sm: 6px;
+  --orbit-radius-md: 8px;
+  --orbit-radius-lg: 12px;
+  --orbit-radius-xl: 16px;
   --orbit-radius-pill: 999px;
 
-  --orbit-icon-sm: 1rem;
-  --orbit-icon-md: 1.25rem;
-  --orbit-icon-lg: 1.5rem;
-  --orbit-control-compact: 2rem;
-  --orbit-control-comfortable: 2.25rem;
-  --orbit-control-min: 2.75rem;
-  --orbit-content-max: 70rem;
+  --orbit-icon-sm: 16px;
+  --orbit-icon-md: 20px;
+  --orbit-icon-lg: 24px;
+  --orbit-control-compact: 32px;
+  --orbit-control-comfortable: 36px;
+  --orbit-control-min: 44px;
+  --orbit-content-max: 1120px;
   --orbit-card-padding: var(--orbit-space-3);
 
   --orbit-duration-fast: 80ms;

@@ -33,6 +33,9 @@ export default defineConfig({
     }
   },
   build: {
+    // Obsidian distributes only main.js, styles.css, and manifest.json.
+    // Inline the local Inter subsets so styles.css has no missing font files.
+    assetsInlineLimit: 100_000,
     outDir: "dist",
     emptyOutDir: true,
     lib: {

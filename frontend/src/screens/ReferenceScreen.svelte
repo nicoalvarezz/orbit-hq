@@ -193,7 +193,7 @@
   .selection { margin-top: var(--orbit-space-2); color: var(--orbit-color-accent); font-size: var(--orbit-font-size-xs); }
   .external-title { font-size: var(--orbit-font-size-md); font-weight: var(--orbit-font-weight-semibold); }
   .topics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--orbit-space-2); margin-top: var(--orbit-space-3); }
-  .topics button { display: grid; gap: var(--orbit-space-1); min-height: 5.5rem; padding: var(--orbit-space-3); border: 0; border-radius: var(--orbit-radius-md); background: var(--orbit-color-surface); text-align: left; cursor: pointer; }
+  .topics button { display: grid; gap: var(--orbit-space-1); min-height: 88px; padding: var(--orbit-space-3); border: 0; border-radius: var(--orbit-radius-md); background: var(--orbit-color-surface); text-align: left; cursor: pointer; }
   .topics button:hover, .topics button.selected { background: var(--orbit-color-surface-hover); }
   .topics button :global(.orbit-icon) { color: var(--orbit-color-accent); }
   .topics strong, .topics small { font-size: var(--orbit-font-size-sm); font-weight: var(--orbit-font-weight-regular); }

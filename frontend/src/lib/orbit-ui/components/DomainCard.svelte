@@ -23,7 +23,7 @@
 <style>
   button {
     display: flex;
-    min-height: 4.875rem;
+    min-height: 78px;
     align-items: flex-start;
     gap: var(--orbit-space-2);
     padding: var(--orbit-space-3);

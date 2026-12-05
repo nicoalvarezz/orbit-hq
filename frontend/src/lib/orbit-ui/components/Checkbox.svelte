@@ -47,8 +47,8 @@
   }
   input:checked + .orbit-check { border-color: var(--orbit-color-text); background: var(--orbit-color-text); }
   input:checked + .orbit-check::after {
-    width: 0.5rem;
-    height: 0.25rem;
+    width: 8px;
+    height: 4px;
     border-bottom: 2px solid var(--orbit-color-canvas);
     border-left: 2px solid var(--orbit-color-canvas);
     content: "";

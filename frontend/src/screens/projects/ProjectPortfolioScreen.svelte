@@ -119,7 +119,7 @@
   .orbit-view-actions { display: flex; align-items: center; }
   .orbit-project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--orbit-space-2); margin-top: var(--orbit-space-2); }
   .orbit-project-grid.orbit-project-list { grid-template-columns: 1fr; }
-  .orbit-project-grid.orbit-project-columns { grid-auto-flow: column; grid-auto-columns: minmax(17rem, 1fr); overflow-x: auto; padding-bottom: var(--orbit-space-2); }
+  .orbit-project-grid.orbit-project-columns { grid-auto-flow: column; grid-auto-columns: minmax(272px, 1fr); overflow-x: auto; padding-bottom: var(--orbit-space-2); }
   .empty-projects { color: var(--orbit-color-text-secondary); font-size: var(--orbit-font-size-sm); }
   .related-notes { margin-top: var(--orbit-space-2); color: var(--orbit-color-text-secondary); font-size: var(--orbit-font-size-sm); }
   .related-notes summary { min-height: var(--orbit-control-min); cursor: pointer; }

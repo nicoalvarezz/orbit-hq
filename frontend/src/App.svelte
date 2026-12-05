@@ -102,11 +102,11 @@
     {/if}
 
     {#if section === "overview"}
-      <HomeDashboardScreen model={home} theme="obsidian" readOnly onNavigate={navigate} onAction={homeAction} />
+      <HomeDashboardScreen model={home} theme="auto" readOnly onNavigate={navigate} onAction={homeAction} />
     {:else if section === "projects"}
-      <ProjectPortfolioScreen model={portfolio} theme="obsidian" readOnly onOpenProject={openPath} onOpenRelated={openPath} />
+      <ProjectPortfolioScreen model={portfolio} theme="auto" readOnly onOpenProject={openPath} onOpenRelated={openPath} />
     {:else if section === "wealth"}
-      <WealthScreen analytics={data.historicalAnalytics} {openPath} />
+      <WealthScreen analytics={data.historicalAnalytics} theme="auto" {openPath} />
     {:else if section === "analytics"}
       <AnalyticsPage analytics={data.historicalAnalytics} {openPath} />
     {:else}

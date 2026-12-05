@@ -13,6 +13,7 @@
   export interface HomeDashboardModel {
     date: string;
     metrics: Array<{ label: string; value: string | number }>;
+    additionalMetrics?: Array<{ label: string; value: string | number }>;
     priorities: Array<{ id: string; label: string; completed?: boolean }>;
     attention: Array<{ id: string; label: string; domain: string; icon: OrbitIconName }>;
     domains: Array<{ id: string; title: string; detail: string; icon: OrbitIconName }>;
@@ -73,20 +74,6 @@
       {/each}
     </section>
 
-    {#if model.weeklyActivity?.length}
-      <Card>
-        <section aria-label="Weekly activity">
-          <div class="orbit-section-title"><Icon name="calendar" size="sm" /><h2>Weekly activity</h2></div>
-          <div class="orbit-weekly-activity">
-            {#each model.weeklyActivity as day}
-              <span><time datetime={day.date}>{day.date}</time><strong>{day.count}</strong></span>
-            {/each}
-          </div>
-          <p class="orbit-briefing-meta">Explicit daily log entries</p>
-        </section>
-      </Card>
-    {/if}
-
     {#if model.priorities.length && !readOnly}<Card>
       <section aria-labelledby="priorities-heading">
         <div class="orbit-section-title">
@@ -123,6 +110,30 @@
         {/each}
       </div>
     </section>{/if}
+
+    {#if model.additionalMetrics?.length || model.weeklyActivity?.length}
+      <details class="orbit-vault-details">
+        <summary>More vault activity</summary>
+        {#if model.additionalMetrics?.length}
+          <section class="orbit-metric-grid" aria-label="Additional vault metrics">
+            {#each model.additionalMetrics as metric}<MetricCard {...metric} />{/each}
+          </section>
+        {/if}
+        {#if model.weeklyActivity?.length}
+          <Card>
+            <section aria-label="Weekly activity">
+              <div class="orbit-section-title"><Icon name="calendar" size="sm" /><h2>Weekly activity</h2></div>
+              <div class="orbit-weekly-activity">
+                {#each model.weeklyActivity as day}
+                  <span><time datetime={day.date}>{day.date}</time><strong>{day.count}</strong></span>
+                {/each}
+              </div>
+              <p class="orbit-briefing-meta">Explicit daily log entries</p>
+            </section>
+          </Card>
+        {/if}
+      </details>
+    {/if}
 
     {#if model.briefing}<Card>
       <section aria-labelledby="briefing-heading">
@@ -168,6 +179,9 @@
   .orbit-weekly-activity { display: flex; flex-wrap: wrap; gap: var(--orbit-space-2); margin-top: var(--orbit-space-3); }
   .orbit-weekly-activity > span { display: grid; min-width: var(--orbit-control-min); gap: var(--orbit-space-1); text-align: center; font-size: var(--orbit-font-size-xs); }
   .orbit-weekly-activity time { color: var(--orbit-color-text-secondary); }
+  .orbit-vault-details { font-size: var(--orbit-font-size-sm); }
+  .orbit-vault-details summary { min-height: var(--orbit-control-min); color: var(--orbit-color-text-secondary); cursor: pointer; }
+  .orbit-vault-details[open] { display: grid; gap: var(--orbit-space-3); }
   .orbit-section-title { display: flex; align-items: center; gap: var(--orbit-space-2); }
   .orbit-section-title :global(.orbit-icon) { color: var(--orbit-color-accent); }
   .orbit-section-title.warning :global(.orbit-icon) { color: var(--orbit-color-warning); }

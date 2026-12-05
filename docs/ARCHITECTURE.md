@@ -26,7 +26,7 @@ Current MVP recalculates the small dashboard projection after an indexed record 
 
 ## Design principles
 
-- Obsidian theme and semantic colour variables provide all colours; the plugin ships no remote assets.
+- The legacy plugin shell uses Obsidian theme and semantic colour variables. Adopted Orbit UI screens use the approved dark palette in dark mode, with an inferred light compatibility theme; the plugin ships no remote assets.
 - The interface uses a compact application shell, accessible empty states, and source-note links rather than a card-heavy administration layout.
 - Desktop uses an internal sidebar, medium panes collapse it to icons, and phone-sized panes use stacked content with bottom navigation.
 - Primary touch targets are at least 44px. Essential actions do not depend on hover or keyboard input.
