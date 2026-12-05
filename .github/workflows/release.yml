@@ -51,6 +51,18 @@ jobs:
       - name: Type-check
         run: npm run typecheck
 
+      - name: Enforce Orbit UI tokens
+        run: npm run lint:orbit-ui
+
+      - name: Build component preview
+        run: npm run build:storybook
+
+      - name: Install visual-test browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Run visual, interaction, and accessibility tests
+        run: npm run test:visual
+
       - name: Build plugin
         run: npm run build
 

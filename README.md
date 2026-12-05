@@ -8,7 +8,7 @@ It reads existing vault metadata and presents today’s focus, deterministic att
 
 ## Conventions
 
-Orbit HQ is an opinionated dashboard rather than a universal metadata engine. Folder and task-file locations are configurable, while the historical analytics properties documented in [`docs/DATA_CONTRACTS.md`](docs/DATA_CONTRACTS.md) are currently fixed. The defaults reflect the original vault workflow and should be changed in the plugin settings for other vaults.
+Orbit HQ is an opinionated dashboard rather than a universal metadata engine. Folder and task-file locations are configurable, while the historical analytics properties implemented in `core/src/commonMain/kotlin/orbit/hq/domain/HistoricalAnalytics.kt` are currently fixed. The defaults reflect the original vault workflow and should be changed in the plugin settings for other vaults.
 
 ## Build
 
@@ -23,12 +23,7 @@ Requirements are JDK 21+ and Node.js 22+.
 
 ## Documentation
 
-- [`docs/INSTALLATION.md`](docs/INSTALLATION.md) — installation and local development
-- [`docs/AUDIT.md`](docs/AUDIT.md) — Phase 0 audit and current repository integrity status
-- [`docs/DESIGN.md`](docs/DESIGN.md) — visual system and responsive behavior
+- [`docs/ORBIT_UI.md`](docs/ORBIT_UI.md) — implemented tokens, components, and preview/testing commands
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — boundaries, lifecycle, and design decisions
 - [`docs/IMPLEMENTATION_PLAN.md`](docs/IMPLEMENTATION_PLAN.md) — phases, evidence, and next milestones
-- [`docs/PHASE_1_POC.md`](docs/PHASE_1_POC.md) — proof-of-concept implementation and verification
-- [`docs/DATA_CONTRACTS.md`](docs/DATA_CONTRACTS.md) — indexed data and analytics semantics
-- [`docs/MOBILE_COMPATIBILITY.md`](docs/MOBILE_COMPATIBILITY.md) — mobile restrictions and manual checks
-- [`docs/DECISIONS.md`](docs/DECISIONS.md) — architectural decision record
+- [`docs/ORBIT_UI_PLAN.md`](docs/ORBIT_UI_PLAN.md) — design-system architecture, stages, gates, and risks

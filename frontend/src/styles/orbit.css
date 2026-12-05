@@ -1,3 +1,5 @@
+@import "../lib/orbit-ui/styles/index.css";
+
 .orbit-hq-host {
   container-type: inline-size;
   height: 100%;
@@ -46,6 +48,8 @@
 .orbit-nav-foot { margin-top: auto; display: flex; align-items: center; gap: 8px; padding: 0 10px; color: var(--text-faint); font-size: .72rem; }
 .orbit-status { width: 8px; height: 8px; border-radius: 50%; background: var(--color-green); }
 .orbit-main { min-width: 0; overflow-y: auto; padding: clamp(24px, 3.5vw, 48px); padding-bottom: 64px; }
+.orbit-main.orbit-live-screen { padding: 0; }
+.orbit-main.orbit-live-screen > .orbit-ui { min-height: 100%; }
 .orbit-page-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 26px; }
 .orbit-page-header h1 { margin: 0; font-size: clamp(1.7rem, 3vw, 2.25rem); letter-spacing: -.035em; }
 .orbit-page-header p { margin: 8px 0 0; color: var(--text-muted); font-size: .95rem; }
@@ -223,7 +227,7 @@
   .orbit-analytics-summary article { min-height: 94px; padding: 13px; }
   .orbit-line-chart { min-height: 230px; padding-inline: 4px; overflow-x: hidden; }
   .orbit-line-chart svg { min-height: 230px; }
-  .orbit-mobile-nav { position: absolute; z-index: 10; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(4, 1fr); padding: 5px 8px calc(5px + env(safe-area-inset-bottom)); border-top: 1px solid var(--background-modifier-border); background: var(--background-primary); }
+  .orbit-mobile-nav { position: absolute; z-index: 10; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(5, 1fr); padding: 5px 8px calc(5px + env(safe-area-inset-bottom)); border-top: 1px solid var(--background-modifier-border); background: var(--background-primary); }
   .orbit-mobile-nav button { display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 3px; min-height: 50px; padding: 0; border: 0; color: var(--text-muted); background: transparent; box-shadow: none; font-size: .62rem; }
   .orbit-mobile-nav button .orbit-icon svg { width: 21px; height: 21px; }
   .orbit-mobile-nav button.active { color: var(--text-accent); }

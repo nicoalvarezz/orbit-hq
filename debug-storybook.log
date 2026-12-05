@@ -1,0 +1,18 @@
+[23:21:07.671] [INFO] storybook v11.0.1
+[23:21:07.916] [DEBUG] Getting package.json info for /Users/nico/Documents/Github/orbit-hq/package.json...
+[23:21:08.184] [DEBUG] Could not determine @babel/preset-env version in use. In case of runtime errors with @babel/preset-env, you may need to set the babelRemoveBugfixes feature flag in your `main.ts` file.
+[23:21:08.202] [INFO] Starting...
+[23:21:08.275] [DEBUG] Starting preview..
+[23:21:08.319] [INFO] Vite Re-optimizing dependencies because lockfile has changed
+[23:21:08.333] [DEBUG] Change detection: snapshotting Vite resolve config (restart required if vite.config.ts changes)
+[23:21:08.335] [DEBUG] Change detection: ignored 12 regex alias(es); related modules tracked as opaque-leaf.
+[23:21:08.335] [DEBUG] ChangeDetectionResolverFactory: skipped regex aliases [/^@storybook\/global$/, /^storybook\/test$/, /^storybook\/actions$/, /^storybook\/preview-api$/, /^storybook\/internal\/channels$/, /^storybook\/internal\/client-logger$/, /^storybook\/internal\/core-events$/, /^storybook\/internal\/preview-errors$/, /^storybook\/internal\/types$/, /^storybook\/internal\/preview-api$/, /^\/?@vite\/env/, /^\/?@vite\/client/]
+[23:21:08.346] [ERROR] Error: listen EADDRINUSE: address already in use 127.0.0.1:6006
+    at Server.setupListenHandle [as _listen2] (node:net:2328:16)
+    at listenInCluster (node:net:2437:12)
+    at node:net:2666:7
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[23:21:08.346] [WARN] Broken build, fix the error above.
+You may need to refresh the browser.
+[23:21:08.426] [DEBUG] Change detection graph built: 3 stories, 20 deps tracked, 91ms
+[23:21:18.173] [PROMPT] Would you like to send anonymous crash reports to improve Storybook and fix bugs faster? {"choice":false}

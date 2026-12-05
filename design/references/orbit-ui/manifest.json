@@ -1,0 +1,147 @@
+{
+  "name": "Orbit UI reference set",
+  "authority": "initial-visual-authority",
+  "capturedAt": "2026-12-02",
+  "screens": [
+    {
+      "id": "home-dashboard",
+      "name": "Orbit HQ home dashboard",
+      "files": [
+        {
+          "path": "01-home-dashboard-top.png",
+          "width": 653,
+          "height": 941,
+          "sha256": "90d33a698a68bd1128a3f498af165c0cd96eface8a258a673e849a90cdc77cde",
+          "region": "top"
+        },
+        {
+          "path": "01-home-dashboard-bottom.png",
+          "width": 685,
+          "height": 809,
+          "sha256": "99e5632f5aa4790ce65a23204dc79e46a8a88ecfbcd6f7d7d35e39d2f1aeb636",
+          "region": "overlapping-lower"
+        }
+      ]
+    },
+    {
+      "id": "project-portfolio",
+      "name": "Project portfolio",
+      "files": [
+        {
+          "path": "02-project-portfolio.png",
+          "width": 665,
+          "height": 765,
+          "sha256": "200953deb36e659d09836ae4be0527cf989a8034495c929574ec9357fd2cfad7"
+        }
+      ]
+    },
+    {
+      "id": "project-details",
+      "name": "Project details",
+      "files": [
+        {
+          "path": "03-project-details.png",
+          "width": 669,
+          "height": 758,
+          "sha256": "e1c4e549091b3bf29669554b3ae2d82e565c09fd425dd3a83e288aebd6fbd7b0"
+        }
+      ]
+    },
+    {
+      "id": "engineering-hq",
+      "name": "Engineering HQ",
+      "files": [
+        {
+          "path": "04-engineering-hq.png",
+          "width": 691,
+          "height": 869,
+          "sha256": "8b7b55fbca6458b37f160aa849a6001bc5e9fc4c2c84d171a5f2dc3a6fc31327"
+        }
+      ]
+    },
+    {
+      "id": "knowledge-library",
+      "name": "Knowledge library",
+      "files": [
+        {
+          "path": "05-knowledge-library.png",
+          "width": 665,
+          "height": 758,
+          "sha256": "f9db893ce38b73f886ab046c22eb1df6ae074d3cbb78399ad2eb3a04719d0a28"
+        }
+      ]
+    },
+    {
+      "id": "learning-studio",
+      "name": "Learning studio",
+      "files": [
+        {
+          "path": "06-learning-studio.png",
+          "width": 677,
+          "height": 705,
+          "sha256": "23fef2ee6812a4cf0ba3dbe9ed5b963c1d0dcaf90f2cf01c6dbd4e8542a2f66a"
+        }
+      ]
+    },
+    {
+      "id": "fitness-lab",
+      "name": "Fitness Lab",
+      "files": [
+        {
+          "path": "07-fitness-lab.png",
+          "width": 655,
+          "height": 800,
+          "sha256": "436d8a16f798a4f8fda6f178c1fc94b72e1609ca2f05789ff0da9058e19004f7"
+        }
+      ]
+    },
+    {
+      "id": "wealth-hq",
+      "name": "Wealth HQ",
+      "files": [
+        {
+          "path": "08-wealth-hq.png",
+          "width": 656,
+          "height": 840,
+          "sha256": "47a5dccd3fcd626237056de7cda69ea55d3e0ba98687e311770f65fe29f695f0"
+        }
+      ]
+    },
+    {
+      "id": "household-hq",
+      "name": "Household HQ",
+      "files": [
+        {
+          "path": "09-household-hq.png",
+          "width": 646,
+          "height": 624,
+          "sha256": "2be6685727de93bca846a01811a1b9823c7d46944afbc707ef1000610a81f171"
+        }
+      ]
+    },
+    {
+      "id": "life-hq",
+      "name": "Life HQ",
+      "files": [
+        {
+          "path": "10-life-hq.png",
+          "width": 656,
+          "height": 699,
+          "sha256": "4844fa273ca0cfeca68998b1acb2130aeb720029872b12c6e0c20452314b8902"
+        }
+      ]
+    },
+    {
+      "id": "agent-operations",
+      "name": "Agent operations",
+      "files": [
+        {
+          "path": "11-agent-operations.png",
+          "width": 657,
+          "height": 744,
+          "sha256": "510e8ac57265747f751fb331a79053e6360984594adbe5083c24398ebfa39219"
+        }
+      ]
+    }
+  ]
+}

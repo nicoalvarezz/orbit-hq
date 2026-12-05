@@ -1,0 +1,52 @@
+.orbit-ui {
+  min-width: 0;
+  color: var(--orbit-color-text);
+  background: var(--orbit-color-canvas);
+  font-family: var(--orbit-font-family);
+  font-size: var(--orbit-font-size-md);
+  line-height: var(--orbit-line-height-body);
+  color-scheme: dark;
+  container-type: inline-size;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+.orbit-ui,
+.orbit-ui *,
+.orbit-ui *::before,
+.orbit-ui *::after {
+  box-sizing: border-box;
+}
+
+.orbit-ui :where(button, input, select, textarea) {
+  color: inherit;
+  font: inherit;
+}
+
+.orbit-ui :where(button, a, input, select, textarea):focus-visible {
+  outline: var(--orbit-focus-width) solid var(--orbit-focus-color);
+  outline-offset: var(--orbit-focus-offset);
+}
+
+.orbit-ui :where(button, a) {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.orbit-ui :where(h1, h2, h3, p) {
+  margin-block: 0;
+}
+
+.orbit-ui :where(button:disabled, input:disabled, select:disabled) {
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-ui *,
+  .orbit-ui *::before,
+  .orbit-ui *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

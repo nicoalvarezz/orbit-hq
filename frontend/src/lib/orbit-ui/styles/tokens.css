@@ -1,0 +1,105 @@
+.orbit-ui {
+  /* Measured from the approved dark reference PNGs. */
+  --orbit-color-canvas: #181c23;
+  --orbit-color-surface: #282c38;
+  --orbit-color-surface-elevated: #323d44;
+  --orbit-color-surface-hover: #323d44;
+  --orbit-color-surface-pressed: #3a3e4c;
+  --orbit-color-border: #3f4353;
+  --orbit-color-accent: #b4b7fa;
+  --orbit-color-accent-strong: #9598d0;
+  --orbit-color-action: #404260;
+  --orbit-color-action-hover: #515571;
+  --orbit-color-text: #eeeeee;
+  --orbit-color-text-secondary: #d1d1d1;
+  --orbit-color-text-muted: #a9abb3;
+  --orbit-color-success: #94d0b3;
+  --orbit-color-success-surface: #446258;
+  --orbit-color-warning: #e1c584;
+  --orbit-color-danger: #e2a590;
+  --orbit-color-info: #b4b7fa;
+  --orbit-color-chart-primary: #b4b7fa;
+  --orbit-color-chart-secondary: #94d0b3;
+  --orbit-color-chart-neutral: #72778e;
+  --orbit-color-progress-track: #3f4353;
+  --orbit-color-progress-fill: #b4b7fa;
+
+  /* Inferred foundations: the references do not provide source design values. */
+  --orbit-font-family: var(--font-interface, "Inter Variable", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+  --orbit-font-size-xs: 0.75rem;
+  --orbit-font-size-sm: 0.875rem;
+  --orbit-font-size-md: 1rem;
+  --orbit-font-size-lg: 1.25rem;
+  --orbit-font-size-xl: 1.5rem;
+  --orbit-font-size-2xl: 2rem;
+  --orbit-font-size-display: 2.75rem;
+  --orbit-font-weight-regular: 400;
+  --orbit-font-weight-medium: 500;
+  --orbit-font-weight-semibold: 600;
+  --orbit-font-weight-bold: 700;
+  --orbit-line-height-tight: 1.2;
+  --orbit-line-height-body: 1.45;
+  --orbit-line-height-relaxed: 1.6;
+
+  --orbit-space-1: 0.25rem;
+  --orbit-space-2: 0.5rem;
+  --orbit-space-3: 0.75rem;
+  --orbit-space-4: 1rem;
+  --orbit-space-5: 1.25rem;
+  --orbit-space-6: 1.5rem;
+  --orbit-space-7: 2rem;
+  --orbit-space-8: 2.5rem;
+  --orbit-space-9: 3rem;
+  --orbit-space-10: 4rem;
+
+  --orbit-radius-sm: 0.375rem;
+  --orbit-radius-md: 0.5rem;
+  --orbit-radius-lg: 0.75rem;
+  --orbit-radius-xl: 1rem;
+  --orbit-radius-pill: 999px;
+
+  --orbit-icon-sm: 1rem;
+  --orbit-icon-md: 1.25rem;
+  --orbit-icon-lg: 1.5rem;
+  --orbit-control-compact: 2rem;
+  --orbit-control-comfortable: 2.25rem;
+  --orbit-control-min: 2.75rem;
+  --orbit-content-max: 70rem;
+  --orbit-card-padding: var(--orbit-space-3);
+
+  --orbit-duration-fast: 80ms;
+  --orbit-duration-normal: 140ms;
+  --orbit-duration-slow: 220ms;
+  --orbit-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --orbit-focus-color: var(--orbit-color-accent);
+  --orbit-focus-width: 2px;
+  --orbit-focus-offset: 3px;
+}
+
+.orbit-ui[data-theme="light"],
+.theme-light .orbit-ui[data-theme="auto"] {
+  /* Inferred compatibility theme; no owner-supplied light reference exists. */
+  color-scheme: light;
+  --orbit-color-canvas: var(--background-primary, #f5f6f8);
+  --orbit-color-surface: var(--background-secondary, #ffffff);
+  --orbit-color-surface-elevated: var(--background-primary-alt, #eef0f4);
+  --orbit-color-surface-hover: var(--background-modifier-hover, #e8ebf1);
+  --orbit-color-surface-pressed: var(--background-modifier-active-hover, #dde1e9);
+  --orbit-color-border: var(--background-modifier-border, #d5d9e2);
+  --orbit-color-text: var(--text-normal, #20232a);
+  --orbit-color-text-secondary: var(--text-muted, #4d5360);
+  --orbit-color-text-muted: var(--text-faint, #6d7482);
+}
+
+.orbit-ui[data-theme="obsidian"] {
+  --orbit-color-canvas: var(--background-primary, #181c23);
+  --orbit-color-surface: var(--background-secondary, #282c38);
+  --orbit-color-surface-elevated: var(--background-primary-alt, #323d44);
+  --orbit-color-surface-hover: var(--background-modifier-hover, #323d44);
+  --orbit-color-surface-pressed: var(--background-modifier-active-hover, #3a3e4c);
+  --orbit-color-border: var(--background-modifier-border, #3f4353);
+  --orbit-color-text: var(--text-normal, #eeeeee);
+  --orbit-color-text-secondary: var(--text-muted, #d1d1d1);
+  --orbit-color-text-muted: var(--text-faint, #a9abb3);
+}
+.theme-light .orbit-ui[data-theme="obsidian"] { color-scheme: light; }

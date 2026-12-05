@@ -21,3 +21,10 @@ dist/
 .env
 .env.*
 !.env.example
+# Playwright CLI output (may contain credentials)
+.playwright-cli/
+
+# Generated design-system artifacts
+storybook-static/
+playwright-report/
+test-results/

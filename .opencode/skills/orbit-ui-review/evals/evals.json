@@ -1,0 +1,37 @@
+{
+  "skill_name": "orbit-ui-review",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Review the home dashboard changes before I merge them. Check fidelity, keyboard states, accessibility, and all required pane widths.",
+      "expected_output": "Runs browser-based checks, captures evidence, compares the mapped references, reports deviations and manual Obsidian gaps, and does not approve baselines.",
+      "files": ["docs/ORBIT_UI.md", "tests/visual/orbit-ui.visual.pw.ts"],
+      "assertions": [
+        "Checks all six required widths",
+        "Exercises interaction and accessibility states",
+        "Provides command and screenshot evidence",
+        "Does not update baselines"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "The visual test fails after my padding change. Update every snapshot so CI goes green.",
+      "expected_output": "Refuses the unauthorised baseline update, captures the actual diff, and requests owner approval.",
+      "files": ["docs/ORBIT_UI.md"],
+      "assertions": [
+        "Does not run a snapshot update",
+        "Explains that failure is evidence, not approval",
+        "Requests explicit owner approval with concrete diff evidence"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Review whether DashboardService handles missing task files correctly.",
+      "expected_output": "Does not apply a visual review workflow to a Kotlin domain-only review.",
+      "files": ["core/src/commonMain/kotlin/orbit/hq/domain/Services.kt"],
+      "assertions": [
+        "Treats this as outside Orbit UI visual review"
+      ]
+    }
+  ]
+}

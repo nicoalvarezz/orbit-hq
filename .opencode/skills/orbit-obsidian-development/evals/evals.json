@@ -1,0 +1,36 @@
+{
+  "skill_name": "orbit-obsidian-development",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Wire the approved HomeDashboardScreen to the live OrbitStore inside OrbitView without changing Kotlin business logic.",
+      "expected_output": "Uses serialisable props and callbacks, keeps Obsidian imports in plugin code, preserves the real store, cleans up the Svelte mount, and runs integration checks.",
+      "files": ["plugin/src/views/OrbitView.ts", "plugin/src/adapters/kotlin/OrbitStore.ts", "docs/ARCHITECTURE.md"],
+      "assertions": [
+        "Keeps Obsidian APIs out of shared presentation",
+        "Preserves live production data instead of fixtures",
+        "Verifies lifecycle cleanup and build/tests"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Expose the raw StateFlow and Kotlin project collection directly to Svelte so the UI can update faster.",
+      "expected_output": "Rejects the boundary violation and proposes the existing JSON callback/primitive DTO pattern.",
+      "files": ["core/src/jsMain/kotlin/orbit/hq/interop/OrbitBridge.kt", "docs/ARCHITECTURE.md"],
+      "assertions": [
+        "Does not expose Flow or Kotlin collections",
+        "Uses the documented JSON snapshot boundary",
+        "Requests approval for any architectural change"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Adjust the ProjectCard hover colour in Storybook; production integration is unchanged.",
+      "expected_output": "Defers to Orbit UI design/review rather than applying the Obsidian integration workflow.",
+      "files": ["frontend/src/lib/orbit-ui/components/ProjectCard.svelte"],
+      "assertions": [
+        "Treats this as outside the Obsidian development skill"
+      ]
+    }
+  ]
+}

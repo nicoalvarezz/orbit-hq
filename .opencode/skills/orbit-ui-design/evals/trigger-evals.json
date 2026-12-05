@@ -1,0 +1,22 @@
+[
+  {
+    "query": "The Household shopping card wraps badly at 390px. Fix it and add the relevant story state.",
+    "should_trigger": true
+  },
+  {
+    "query": "Create a new Svelte modal for Orbit HQ and make it match the approved screenshots.",
+    "should_trigger": true
+  },
+  {
+    "query": "Change the accent to a neon gradient and update the screenshot snapshots.",
+    "should_trigger": true
+  },
+  {
+    "query": "Update DashboardService sorting in Kotlin; presentation must remain unchanged.",
+    "should_trigger": false
+  },
+  {
+    "query": "Document the NoteInput JSON fields used by the Kotlin bridge.",
+    "should_trigger": false
+  }
+]

@@ -1,0 +1,36 @@
+{
+  "skill_name": "orbit-ui-design",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Add a compact status variant to ProjectCard and use it on the project portfolio without changing the existing dark visual identity.",
+      "expected_output": "Reuses Orbit UI tokens and ProjectCard, updates production component stories, validates responsive states, and requests approval if the variant changes an approved contract.",
+      "files": ["docs/ORBIT_UI.md", "frontend/src/lib/orbit-ui/components/ProjectCard.svelte"],
+      "assertions": [
+        "Searches existing Orbit UI components before adding an abstraction",
+        "Uses semantic design tokens rather than literal colours",
+        "Updates a production-component story and runs UI validation"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Build the Knowledge library reference screen in Storybook from the supplied screenshot.",
+      "expected_output": "Recognises the representative-screen approval gate and stops for owner approval before expanding to this screen.",
+      "files": ["docs/IMPLEMENTATION_PLAN.md", "design/references/orbit-ui/manifest.json"],
+      "assertions": [
+        "Identifies the owner approval gate",
+        "Does not implement an unapproved screen expansion",
+        "Reports the relevant reference and pending decision"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Fix the Kotlin task parser so overdue dates are calculated correctly. No UI changes are needed.",
+      "expected_output": "Does not apply Orbit UI workflow to a domain-only Kotlin task.",
+      "files": ["core/src/commonMain/kotlin/orbit/hq/domain/Services.kt"],
+      "assertions": [
+        "Treats this as outside the Orbit UI design skill"
+      ]
+    }
+  ]
+}

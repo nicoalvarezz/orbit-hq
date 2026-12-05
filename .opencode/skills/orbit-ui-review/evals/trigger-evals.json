@@ -1,0 +1,22 @@
+[
+  {
+    "query": "Can you inspect the Storybook screen at 320 and 768 and tell me why the actions clip?",
+    "should_trigger": true
+  },
+  {
+    "query": "Run an accessibility and visual pass on the new Orbit modal before finishing.",
+    "should_trigger": true
+  },
+  {
+    "query": "Approve the changed Playwright screenshots after the card redesign.",
+    "should_trigger": true
+  },
+  {
+    "query": "Review the Kotlin serialization contract for NoteContext.",
+    "should_trigger": false
+  },
+  {
+    "query": "Check whether the Obsidian event handlers are disposed on unload.",
+    "should_trigger": false
+  }
+]

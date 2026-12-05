@@ -118,6 +118,17 @@
             cx={x(index)}
             cy={y(point.value)}
             r={hoveredIndex === index ? 6 : 4}
+            role="button"
+            tabindex="0"
+            aria-label={`${longDate(point.date)}: ${exactValue(point.value)}`}
+            onfocus={() => hoveredIndex = index}
+            onblur={() => hoveredIndex = null}
+            onkeydown={(event) => {
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                hoveredIndex = index;
+              }
+            }}
           >
             <title>{point.date}: {compact(point.value)} {unit}</title>
           </circle>
@@ -128,6 +139,7 @@
       {/each}
       <rect
         class="hover-target"
+        role="presentation"
         x={padding.left}
         y={padding.top}
         width={plotWidth}

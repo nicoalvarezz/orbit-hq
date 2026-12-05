@@ -1,0 +1,22 @@
+[
+  {
+    "query": "Add an Obsidian command that opens the Orbit project screen and make sure it cleans up correctly.",
+    "should_trigger": true
+  },
+  {
+    "query": "Change the Kotlin/JS DTO sent from VaultIndexAdapter to OrbitDashboard.",
+    "should_trigger": true
+  },
+  {
+    "query": "The plugin leaks metadataCache handlers after unload on mobile.",
+    "should_trigger": true
+  },
+  {
+    "query": "Create Storybook stories for the Button loading state.",
+    "should_trigger": false
+  },
+  {
+    "query": "Extract measured colours from the approved reference PNGs.",
+    "should_trigger": false
+  }
+]
