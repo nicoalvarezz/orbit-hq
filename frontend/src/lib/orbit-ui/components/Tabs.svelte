@@ -23,7 +23,9 @@
 
 <style>
   div { display: flex; gap: var(--orbit-space-4); overflow-x: auto; border-bottom: 1px solid var(--orbit-color-border); }
-  button { flex: none; min-height: var(--orbit-control-min); padding: 0 var(--orbit-space-1); border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--orbit-color-text-secondary); font-size: var(--orbit-font-size-sm); cursor: pointer; }
+  button { flex: none; min-height: var(--orbit-control-min); padding: 0 var(--orbit-space-1); border: 0; border-bottom: 2px solid transparent; background: transparent; box-shadow: none; color: var(--orbit-color-text-secondary); font-size: var(--orbit-font-size-sm); cursor: pointer; }
+  button:focus:not(:focus-visible) { outline: none; box-shadow: none; }
+  button:focus-visible { outline: var(--orbit-focus-width) solid var(--orbit-focus-color); outline-offset: var(--orbit-focus-offset); box-shadow: none; }
   button:hover, button[aria-selected="true"] { color: var(--orbit-color-accent); }
   button[aria-selected="true"] { border-bottom-color: var(--orbit-color-accent); }
   button:active { background: var(--orbit-color-surface-pressed); }

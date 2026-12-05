@@ -40,7 +40,7 @@ for (const [screen, title] of screens) {
         };
       });
       expect(observed).toMatchObject({
-        canvas: "rgb(24, 28, 35)",
+        canvas: "rgb(30, 30, 46)",
         fontSize: "16px",
         contentMax: "1120px"
       });
@@ -66,3 +66,22 @@ for (const [screen, title] of screens) {
     });
   }
 }
+
+test("wealth tabs keep Orbit selection and keyboard focus without Obsidian's mouse focus ring", async ({ page }) => {
+  await page.goto("/iframe.html?id=screens-production-wealth--recorded-values&viewMode=story");
+  await page.addStyleTag({ content: `
+    button:focus { outline: 2px solid red; box-shadow: 0 0 0 3px red; }
+  ` });
+  const solana = page.getByRole("tab", { name: "Solana" });
+  await solana.click();
+  await expect(solana).toHaveAttribute("aria-selected", "true");
+  await expect(solana).toHaveCSS("outline-style", "none");
+  await expect(solana).toHaveCSS("box-shadow", "none");
+  await solana.press("ArrowRight");
+  const pension = page.getByRole("tab", { name: "Bank of Ireland pension" });
+  await expect(pension).toHaveAttribute("aria-selected", "true");
+  await expect(pension).toBeFocused();
+  await expect(pension).toHaveCSS("outline-style", "solid");
+  await expect(pension).toHaveCSS("outline-color", "rgb(180, 183, 250)");
+  await expect(pension).toHaveCSS("box-shadow", "none");
+});

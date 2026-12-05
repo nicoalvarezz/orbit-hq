@@ -1,6 +1,6 @@
 .orbit-ui {
-  /* Measured from the approved dark reference PNGs. */
-  --orbit-color-canvas: #181c23;
+  /* Owner-directed canvas; remaining colours measured from the reference PNGs. */
+  --orbit-color-canvas: #1e1e2e;
   --orbit-color-surface: #282c38;
   --orbit-color-surface-elevated: #323d44;
   --orbit-color-surface-hover: #323d44;
@@ -93,7 +93,7 @@
 }
 
 .orbit-ui[data-theme="obsidian"] {
-  --orbit-color-canvas: var(--background-primary, #181c23);
+  --orbit-color-canvas: var(--background-primary, #1e1e2e);
   --orbit-color-surface: var(--background-secondary, #282c38);
   --orbit-color-surface-elevated: var(--background-primary-alt, #323d44);
   --orbit-color-surface-hover: var(--background-modifier-hover, #323d44);

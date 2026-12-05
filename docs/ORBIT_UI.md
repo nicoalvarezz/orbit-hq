@@ -25,7 +25,7 @@ The following exact colours are **measured** dominant pixels from the 12 referen
 
 | Role | Value |
 | --- | --- |
-| Canvas | `#181C23` |
+| Original reference canvas | `#181C23` |
 | Card surface | `#282C38` |
 | Elevated/hover surface | `#323D44` |
 | Pressed surface | `#3A3E4C` |
@@ -41,6 +41,8 @@ The following exact colours are **measured** dominant pixels from the 12 referen
 | Primary action surface | `#404260` |
 
 Typography scale, muted text, spacing, radii, dimensions, focus treatment, timing, easing, and responsive thresholds are **inferred** from raster measurements and accessibility requirements. They remain owner-reviewable decisions, not claimed source values.
+
+The owner requested `#1E1E2E` for the dark screen canvas in place of the originally measured reference colour. The source reference PNGs retain their original colours. Existing screenshot baselines were approved before this change and must not be updated without separate owner approval.
 
 The deterministic preview and plugin self-host Inter from the npm package. The plugin inlines the font into `styles.css` so no extra file or network asset is needed. Orbit UI's scale uses fixed pixel tokens to preserve the approved Storybook dimensions when Obsidian changes its root font size; the legacy application shell still uses Obsidian's interface font.
 

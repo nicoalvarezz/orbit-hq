@@ -13,7 +13,7 @@ const preview: Preview = {
     backgrounds: {
       default: "orbit",
       values: [
-        { name: "orbit", value: "#181c23" },
+        { name: "orbit", value: "#1e1e2e" },
         { name: "light", value: "#f5f6f8" }
       ]
     }
